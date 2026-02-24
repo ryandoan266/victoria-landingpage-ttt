@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brochure TTT - Victoria Institute</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Prata&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'vic-red': '#95191b',
+                        'vic-gold': '#D4AF37',
+                        'vic-light': '#FDFBF7', /* Màu kem sáng sang trọng */
+                    },
+                    fontFamily: {
+                        sans: ['"Be Vietnam Pro"', 'sans-serif'],
+                        serif: ['"Prata"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Setup for A4 Printing */
+        @page {
+            size: A4;
+            margin: 0;
+        }
+        
+        body {
+            background-color: #e5e7eb; 
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+            margin: 0;
+            padding: 0;
+        }
+
+        .a4-page {
+            width: 210mm;
+            min-height: 297mm;
+            background: #ffffff;
+            margin: 20px auto;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+            box-sizing: border-box;
+            page-break-after: always;
+        }
+
+        @media print {
+            body { background: white; }
+            .a4-page {
+                margin: 0;
+                box-shadow: none;
+                page-break-after: always;
+                min-height: 297mm;
+            }
+            .avoid-break { break-inside: avoid; page-break-inside: avoid; }
+        }
+
+        .bg-pattern {
+            background-image: radial-gradient(#D4AF37 1px, transparent 1px);
+            background-size: 25px 25px;
+            opacity: 0.07;
+        }
+        
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800">
+
+    <div class="a4-page bg-vic-light flex flex-col relative">
+        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1515162816999-a0c47dc192f7?q=80&w=2000')] bg-cover bg-center"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-white via-white/90 to-white/40"></div>
+        
+        <div class="relative z-10 p-12 flex-1 flex flex-col justify-between">
+            <div class="text-center mt-8">
+                <img src="assets/logo Victoria ngang.png" alt="Victoria Logo" class="h-20 inline-block drop-shadow-md">
+            </div>
+
+            <div class="mt-20 text-center">
+                <span class="inline-block px-5 py-2 border border-vic-gold text-vic-red font-bold tracking-widest text-xs uppercase mb-8 rounded-full bg-white/50 backdrop-blur-sm shadow-sm">
+                    Khóa học Chuyên sâu & Thực chiến
+                </span>
+                
+                <h1 class="text-6xl md:text-7xl font-serif font-bold text-vic-red mb-6 leading-tight drop-shadow-sm">
+                    TRAIN THE <br> <span class="text-vic-gold">TRAINER</span>
+                </h1>
+                
+                <p class="text-2xl font-light text-gray-700 italic mb-10 font-serif">
+                    "Khởi tạo quyền năng truyền cảm hứng. <br> Nâng tầm bản lĩnh người dẫn đường."
+                </p>
+                
+                <div class="w-16 h-1 bg-vic-gold mx-auto mb-10"></div>
+                
+                <p class="max-w-md mx-auto text-gray-600 leading-relaxed text-sm glass-panel p-6 rounded-2xl shadow-lg border border-white">
+                    Tài liệu phác thảo kiệt tác đào tạo từ Victoria Institute – nơi những nhà lãnh đạo, chuyên gia và quản lý được mài giũa để trở thành những <strong>Master Trainer</strong> sở hữu nghệ thuật sân khấu đỉnh cao và tư duy sư phạm sắc bén.
+                </p>
+            </div>
+
+            <div class="flex justify-between items-end border-t border-vic-gold/30 pt-6 mt-16">
+                <div class="text-xs text-gray-500">
+                    <p class="uppercase tracking-widest">Ấn bản 2026</p>
+                    <p class="font-bold text-vic-red mt-1">VICTORIA INSTITUTE</p>
+                </div>
+                <div class="text-right text-xs text-gray-500">
+                    <p>Khơi nguồn tri thức</p>
+                    <p class="mt-1 font-bold">Kiến tạo tương lai</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="a4-page bg-white p-12 flex flex-col relative overflow-hidden">
+        <div class="absolute inset-0 bg-pattern z-0"></div>
+        <div class="absolute -top-32 -right-32 w-96 h-96 bg-red-50 rounded-full blur-3xl opacity-60 z-0"></div>
+        
+        <div class="relative z-10">
+            <div class="flex items-center gap-4 mb-10">
+                <div class="w-12 h-1 bg-vic-gold"></div>
+                <h2 class="text-3xl font-serif font-bold text-vic-red">Lời ngỏ từ Victoria</h2>
+            </div>
+            
+            <div class="flex gap-8 mb-10 avoid-break">
+                <div class="w-2/3 text-sm text-gray-700 leading-relaxed text-justify space-y-4">
+                    <p>Giữa một kỷ nguyên biến thiên không ngừng, nơi mọi công nghệ và quy trình đều có thể bị sao chép, thì <strong>tri thức và năng lực của con người</strong> chính là di sản duy nhất không bị bào mòn bởi thời gian.</p>
+                    <p>Chúng tôi thấu hiểu một sự thật sâu sắc: Một nhà quản lý xuất chúng, một chuyên gia sở hữu trí tuệ uyên bác chưa chắc đã là một người truyền đạt tài ba. Rất nhiều khối óc vĩ đại gặp khó khăn trong việc "đóng gói" tinh hoa của mình, để rồi những kinh nghiệm quý báu ấy mãi mãi chỉ nằm lại trong tâm trí cá nhân, thay vì trở thành dòng chảy tuôn trào nuôi dưỡng cả một thế hệ nhân sự kế cận.</p>
+                    <p>Chương trình <strong>Train The Trainer (TTT)</strong> được Victoria Institute kiến tạo không chỉ như một lớp học kỹ năng đơn thuần. Đây là một <em>cuộc cách mạng về tư duy truyền đạt</em>. Chúng tôi chắt lọc 22 năm tinh hoa thực chiến tại các Tập đoàn Đa quốc gia, biến những lý thuyết sư phạm hàn lâm thành những "mật mã" điều phối sân khấu đầy mê hoặc.</p>
+                </div>
+                <div class="w-1/3">
+                    <div class="rounded-2xl overflow-hidden shadow-xl border-4 border-white transform rotate-2 hover:rotate-0 transition duration-500">
+                        <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=600" alt="Speaker" class="w-full h-auto object-cover">
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-vic-red text-white p-8 rounded-2xl shadow-xl mb-10 relative avoid-break overflow-hidden">
+                <i class="fa-solid fa-quote-left absolute top-4 left-4 text-6xl text-white/10"></i>
+                <p class="text-lg font-serif italic text-center leading-relaxed relative z-10">
+                    "Chúng tôi không chỉ dạy bạn cách đứng trên bục giảng. Chúng tôi trao cho bạn chiếc đũa phép của một người kiến tạo. Khi bạn biết cách truyền lửa, bạn không chỉ dạy một con người, bạn đang thay đổi cả một tổ chức."
+                </p>
+            </div>
+
+            <div class="avoid-break mt-8">
+                <h3 class="text-2xl font-bold font-serif text-vic-dark mb-6 border-b border-gray-200 pb-2">Chân dung người đồng hành cùng TTT</h3>
+                <div class="grid grid-cols-2 gap-6">
+                    <div class="flex items-start gap-4 bg-gray-50 p-4 rounded-xl border border-gray-100">
+                        <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center text-vic-gold shadow-sm shrink-0"><i class="fa-solid fa-user-tie"></i></div>
+                        <div>
+                            <h4 class="font-bold text-vic-red mb-1 text-sm">Cấp Lãnh đạo & Quản lý</h4>
+                            <p class="text-xs text-gray-600">Những người khao khát truyền động lực, dẫn dắt và nhân bản năng lực xuất sắc cho đội ngũ cấp dưới.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4 bg-gray-50 p-4 rounded-xl border border-gray-100">
+                        <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center text-vic-gold shadow-sm shrink-0"><i class="fa-solid fa-graduation-cap"></i></div>
+                        <div>
+                            <h4 class="font-bold text-vic-red mb-1 text-sm">Chuyên viên L&D</h4>
+                            <p class="text-xs text-gray-600">Người làm công tác đào tạo nội bộ cần hệ thống hóa kiến thức và chuẩn hóa kỹ năng sư phạm hiện đại.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4 bg-gray-50 p-4 rounded-xl border border-gray-100">
+                        <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center text-vic-gold shadow-sm shrink-0"><i class="fa-solid fa-microchip"></i></div>
+                        <div>
+                            <h4 class="font-bold text-vic-red mb-1 text-sm">Chuyên gia Kỹ thuật</h4>
+                            <p class="text-xs text-gray-600">Giỏi chuyên môn (Tech, Tài chính, Y tế...) muốn biến những kiến thức khô khan thành bài giảng sinh động.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4 bg-gray-50 p-4 rounded-xl border border-gray-100">
+                        <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center text-vic-gold shadow-sm shrink-0"><i class="fa-solid fa-microphone-lines"></i></div>
+                        <div>
+                            <h4 class="font-bold text-vic-red mb-1 text-sm">Trainer Khát Vọng</h4>
+                            <p class="text-xs text-gray-600">Bất kỳ cá nhân nào đam mê ánh đèn sân khấu lớp học và mong muốn theo đuổi nghề Giảng viên chuyên nghiệp.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex justify-between mt-auto text-xs text-gray-400 border-t pt-4">
+            <span>KIẾN TẠO NGƯỜI DẪN ĐƯỜNG</span>
+            <span>02</span>
+        </div>
+    </div>
+
+    <div class="a4-page bg-vic-light p-12 flex flex-col">
+        <div class="text-center mb-10">
+            <span class="text-vic-gold font-bold uppercase tracking-widest text-xs mb-2 block">Cốt lõi chương trình</span>
+            <h2 class="text-4xl font-serif font-bold text-vic-red">3 Trụ Cột Nâng Tầm Bản Lĩnh</h2>
+            <p class="text-sm text-gray-500 mt-3 max-w-xl mx-auto">Không chỉ là những thủ thuật bề nổi, chúng tôi xây dựng cho bạn một nền móng vững chắc từ tư duy đến hành động, biến bạn thành một biểu tượng của sự uyển chuyển và quyền uy trên bục giảng.</p>
+        </div>
+
+        <div class="space-y-6 avoid-break flex-1">
+            <div class="bg-white rounded-2xl shadow-lg overflow-hidden flex h-48 border border-gray-100">
+                <div class="w-1/3 relative">
+                    <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=600" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-vic-red/20 mix-blend-multiply"></div>
+                </div>
+                <div class="w-2/3 p-6 flex flex-col justify-center">
+                    <div class="flex items-center gap-3 mb-2">
+                        <span class="text-3xl font-serif text-vic-gold font-bold opacity-30">01</span>
+                        <h3 class="text-xl font-bold font-serif text-vic-red">Hệ thống hóa Tư duy & Công cụ</h3>
+                    </div>
+                    <p class="text-sm text-gray-600 leading-relaxed text-justify">Rũ bỏ cách làm việc bản năng. Bạn sẽ được trang bị "bộ não" của một kiến trúc sư đào tạo: từ việc thấu cảm người học, thiết kế kịch bản bài giảng tinh xảo đến việc đóng gói học liệu chuyên nghiệp. Mọi thứ được chuẩn hóa thành các công thức dễ nhớ, biến sự phức tạp thành sự thanh thoát và hiệu quả tuyệt đối.</p>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-lg overflow-hidden flex flex-row-reverse h-48 border border-gray-100">
+                <div class="w-1/3 relative">
+                    <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?q=80&w=600" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-vic-gold/20 mix-blend-multiply"></div>
+                </div>
+                <div class="w-2/3 p-6 flex flex-col justify-center text-right">
+                    <div class="flex items-center justify-end gap-3 mb-2">
+                        <h3 class="text-xl font-bold font-serif text-vic-red">Nghệ thuật Trình diễn & Điều phối</h3>
+                        <span class="text-3xl font-serif text-vic-gold font-bold opacity-30">02</span>
+                    </div>
+                    <p class="text-sm text-gray-600 leading-relaxed text-justify" dir="rtl">Vượt ra khỏi trang giáo án, bục giảng là một sân khấu thực thụ. Bạn sẽ đắm chìm trong nghệ thuật sử dụng chất giọng quyền lực, ánh mắt thu hút và ngôn ngữ hình thể đầy từ tính. Hơn thế, bạn làm chủ kỹ năng xử lý những "học viên khó", biến sự chống đối thành sự đồng thuận sâu sắc.</p>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-lg overflow-hidden flex h-48 border border-gray-100">
+                <div class="w-1/3 relative">
+                    <img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?q=80&w=600" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-vic-red/20 mix-blend-multiply"></div>
+                </div>
+                <div class="w-2/3 p-6 flex flex-col justify-center">
+                    <div class="flex items-center gap-3 mb-2">
+                        <span class="text-3xl font-serif text-vic-gold font-bold opacity-30">03</span>
+                        <h3 class="text-xl font-bold font-serif text-vic-red">Thụ hưởng Tinh hoa & Mạng lưới</h3>
+                    </div>
+                    <p class="text-sm text-gray-600 leading-relaxed text-justify">Một trải nghiệm học tập vô giá khi bạn được mài giũa trực tiếp bởi các Master Trainer đến từ các tập đoàn hàng đầu. Đồng thời, khóa học mở ra cánh cửa gia nhập vào cộng đồng L&D tinh anh, nơi các mối quan hệ chất lượng được ươm mầm cho những bước tiến vượt bậc trong sự nghiệp.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex justify-between mt-auto text-xs text-gray-400 border-t pt-4">
+            <span>KIẾN TẠO NGƯỜI DẪN ĐƯỜNG</span>
+            <span>03</span>
+        </div>
+    </div>
+
+    <div class="a4-page bg-white p-12 flex flex-col relative">
+        <div class="absolute right-0 top-0 w-1/3 h-full bg-vic-light -z-10 border-l border-gray-100"></div>
+        
+        <h2 class="text-3xl font-serif font-bold text-vic-red mb-10 text-center uppercase border-b border-vic-gold pb-4 inline-block mx-auto">Kiệt tác 7 Modules</h2>
+        
+        <div class="relative border-l-2 border-vic-gold ml-6 space-y-12 flex-1">
+            
+            <div class="relative pl-10 avoid-break">
+                <div class="absolute -left-[21px] top-0 w-10 h-10 bg-white border-4 border-vic-gold text-vic-red rounded-full flex items-center justify-center font-bold font-serif text-lg shadow-md z-10">I</div>
+                
+                <h3 class="text-2xl font-bold font-serif text-vic-red mb-1 uppercase tracking-wider">Identify</h3>
+                <p class="text-vic-gold font-bold text-sm mb-4">ĐỊNH DANH BẢN SẮC CHUYÊN GIA</p>
+                
+                <div class="grid grid-cols-12 gap-6">
+                    <div class="col-span-8 text-sm text-gray-700 leading-relaxed text-justify space-y-2">
+                        <p>Hành trình bắt đầu bằng việc quay vào bên trong để định hình chính mình. Giống như một viên ngọc cần được xác định đúng giác cắt để tỏa sáng.</p>
+                        <ul class="list-disc ml-5 space-y-1 mt-2 text-gray-600">
+                            <li>Phác họa bức tranh toàn cảnh về chân dung một Trainer kiệt xuất theo tiêu chuẩn quốc tế.</li>
+                            <li>Đánh giá năng lực cốt lõi thông qua bản đồ <strong>"07 Nấc thang danh vọng"</strong>.</li>
+                            <li>Khai phá và xây dựng "Personal Brand" (Thương hiệu cá nhân) độc tôn trên bục giảng.</li>
+                        </ul>
+                    </div>
+                    <div class="col-span-4 rounded-xl overflow-hidden shadow-md h-32">
+                        <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?q=80&w=400" class="w-full h-full object-cover">
+                    </div>
+                </div>
+            </div>
+
+            <div class="relative pl-10 avoid-break">
+                <div class="absolute -left-[21px] top-0 w-10 h-10 bg-white border-4 border-vic-gold text-vic-red rounded-full flex items-center justify-center font-bold font-serif text-lg shadow-md z-10">II</div>
+                
+                <h3 class="text-2xl font-bold font-serif text-vic-red mb-1 uppercase tracking-wider">Verify</h3>
+                <p class="text-vic-gold font-bold text-sm mb-4">SOI CHIẾU NĂNG LỰC & KHÍ CHẤT</p>
+                
+                <div class="text-sm text-gray-700 leading-relaxed text-justify space-y-2 bg-white p-5 rounded-2xl shadow-[0_4px_20px_rgba(0,0,0,0.05)] border border-gray-50">
+                    <p>Sự tinh tế của người truyền đạt nằm ở những chi tiết nhỏ nhất. Module này đi sâu vào việc phẫu thuật và gọt giũa phong thái bên ngoài của bạn.</p>
+                    <ul class="list-none space-y-3 mt-3">
+                        <li class="flex gap-3"><i class="fa-solid fa-microphone-lines text-vic-red mt-1"></i> <span><strong>Quyền năng của Giọng nói (Vocal):</strong> Luyện tập kỹ thuật kiểm soát cao độ, cường độ, khoảng vang và những khoảng lặng đắt giá để thôi miên thính giả.</span></li>
+                        <li class="flex gap-3"><i class="fa-solid fa-eye text-vic-red mt-1"></i> <span><strong>Ngôn ngữ Hình thể (Visual):</strong> Tối ưu hóa ánh mắt kết nối, nụ cười làm chủ không gian, và từng bước di chuyển tạo nên sự uy nghi, tin cậy tuyệt đối.</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="relative pl-10 avoid-break">
+                <div class="absolute -left-[21px] top-0 w-10 h-10 bg-white border-4 border-vic-gold text-vic-red rounded-full flex items-center justify-center font-bold font-serif text-lg shadow-md z-10">III</div>
+                
+                <h3 class="text-2xl font-bold font-serif text-vic-red mb-1 uppercase tracking-wider">Methods</h3>
+                <p class="text-vic-gold font-bold text-sm mb-4">MẬT MÃ SƯ PHẠM THỰC CHIẾN</p>
+                
+                <div class="grid grid-cols-12 gap-6">
+                    <div class="col-span-8 text-sm text-gray-700 leading-relaxed text-justify space-y-2">
+                        <p>Đào tạo người trưởng thành là một nghệ thuật khơi gợi, không phải sự nhồi nhét. Bạn sẽ được trao tay chiếc chìa khóa vạn năng để mở khóa tư duy người học.</p>
+                        <ul class="list-disc ml-5 space-y-1 mt-2 text-gray-600">
+                            <li>Làm chủ Thuyết học tập của người trưởng thành (Andragogy) & Tháp học tập Edgar Dale.</li>
+                            <li>Sử dụng <strong>04 Trụ cột vàng</strong> trong việc truyền tải thông điệp đa giác quan.</li>
+                            <li>Kỹ năng thiết kế Trải nghiệm Học tập (LXD) khiến lớp học không bao giờ nhàm chán.</li>
+                        </ul>
+                    </div>
+                    <div class="col-span-4 rounded-xl overflow-hidden shadow-md h-32">
+                        <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?q=80&w=400" class="w-full h-full object-cover">
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="flex justify-between mt-auto text-xs text-gray-400 border-t pt-4">
+            <span>KIẾN TẠO NGƯỜI DẪN ĐƯỜNG</span>
+            <span>04</span>
+        </div>
+    </div>
+
+    <div class="a4-page bg-white p-12 flex flex-col relative">
+        <div class="absolute right-0 top-0 w-1/3 h-full bg-vic-light -z-10 border-l border-gray-100"></div>
+        
+        <div class="relative border-l-2 border-vic-gold ml-6 space-y-12 flex-1 pt-6">
+            
+            <div class="relative pl-10 avoid-break">
+                <div class="absolute -left-[21px] top-0 w-10 h-10 bg-white border-4 border-vic-gold text-vic-red rounded-full flex items-center justify-center font-bold font-serif text-lg shadow-md z-10">IV</div>
+                
+                <h3 class="text-2xl font-bold font-serif text-vic-red mb-1 uppercase tracking-wider">Program Design</h3>
+                <p class="text-vic-gold font-bold text-sm mb-4">KỊCH BẢN TRI THỨC VÀ CÂU CHUYỆN</p>
+                
+                <div class="text-sm text-gray-700 leading-relaxed text-justify bg-white p-5 rounded-2xl shadow-[0_4px_20px_rgba(0,0,0,0.05)] border border-gray-50">
+                    <p class="mb-3">Một bài giảng xuất sắc bắt nguồn từ một kịch bản hoàn hảo. Bạn sẽ học cách "dệt" những khái niệm khô khan thành những câu chuyện đầy mê hoặc.</p>
+                    <div class="grid grid-cols-2 gap-4">
+                        <ul class="list-disc ml-4 space-y-1 text-gray-600">
+                            <li>Bắt mạch đúng nhu cầu đào tạo (TNA).</li>
+                            <li>Xây dựng bộ khung xương bài giảng Logic.</li>
+                        </ul>
+                        <ul class="list-disc ml-4 space-y-1 text-gray-600">
+                            <li>Phát triển học liệu chuyên sâu, thu hút.</li>
+                            <li>Nghệ thuật Kể chuyện (Storytelling).</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="relative pl-10 avoid-break">
+                <div class="absolute -left-[21px] top-0 w-10 h-10 bg-white border-4 border-vic-gold text-vic-red rounded-full flex items-center justify-center font-bold font-serif text-lg shadow-md z-10">V</div>
+                
+                <h3 class="text-2xl font-bold font-serif text-vic-red mb-1 uppercase tracking-wider">Perform</h3>
+                <p class="text-vic-gold font-bold text-sm mb-4">LÀM CHỦ KHÔNG GIAN & NĂNG LƯỢNG</p>
+                
+                <div class="grid grid-cols-12 gap-6">
+                    <div class="col-span-8 text-sm text-gray-700 leading-relaxed text-justify space-y-2">
+                        <p>Đưa kịch bản lên sân khấu và thăng hoa. Tại đây, mọi rào cản giữa người nói và người nghe sẽ bị phá vỡ hoàn toàn.</p>
+                        <ul class="list-disc ml-5 space-y-1 mt-2 text-gray-600">
+                            <li>Nghệ thuật Ice-breaking (Phá băng) khởi động lớp học cuồng nhiệt.</li>
+                            <li>Kỹ thuật Facillitation: Đặt câu hỏi soi đường và dẫn dắt thảo luận.</li>
+                            <li>Quản trị năng lượng lớp học: "Kéo mood" tinh tế ở những khung giờ chùng xuống.</li>
+                            <li>Bí kíp <strong>"Nhu đạo"</strong>: Xử lý mượt mà các tình huống cháy giáo án hay đối mặt với những học viên phản kháng.</li>
+                        </ul>
+                    </div>
+                    <div class="col-span-4 rounded-xl overflow-hidden shadow-md h-36">
+                        <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?q=80&w=400" class="w-full h-full object-cover">
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-8 pl-10 avoid-break mt-10">
+                <div class="relative">
+                    <div class="absolute -left-[61px] top-0 w-10 h-10 bg-white border-4 border-vic-gold text-vic-red rounded-full flex items-center justify-center font-bold font-serif text-lg shadow-md z-10">VI</div>
+                    <h3 class="text-lg font-bold font-serif text-vic-red mb-1">RESOURCES</h3>
+                    <p class="text-vic-gold font-bold text-[10px] mb-2 uppercase">Hộ pháp Công nghệ</p>
+                    <p class="text-xs text-gray-600 leading-relaxed">Gia tăng sức mạnh bài giảng bằng tư duy thiết kế Slide chuẩn mực (hình ảnh thay lời nói). Làm chủ thiết bị phòng học và các công cụ tương tác số thời thượng (Kahoot, Slido, Mentimeter).</p>
+                </div>
+
+                <div class="relative bg-vic-red rounded-xl p-5 text-white shadow-xl transform hover:-translate-y-1 transition">
+                    <div class="absolute -left-[20px] -top-[20px] w-12 h-12 bg-vic-gold text-white rounded-full flex items-center justify-center font-bold font-serif text-xl shadow-lg border-4 border-white z-10">VII</div>
+                    <h3 class="text-xl font-bold font-serif mb-1 ml-4 text-vic-light">OSCAR</h3>
+                    <p class="text-red-200 font-bold text-[10px] mb-3 ml-4 uppercase tracking-widest">Thời khắc Tỏa sáng</p>
+                    <p class="text-xs text-red-50 leading-relaxed italic border-l-2 border-vic-gold pl-3">Trải nghiệm Thao giảng toàn diện trước Hội đồng Chuyên gia. Nhận phản hồi sâu sắc (Feedback 360 độ). Khoảnh khắc vinh danh và trao giải thưởng danh giá <strong>"Oscar Trainer"</strong> cho ngôi sao sáng nhất khóa học.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex justify-between mt-auto text-xs text-gray-400 border-t pt-4">
+            <span>KIẾN TẠO NGƯỜI DẪN ĐƯỜNG</span>
+            <span>05</span>
+        </div>
+    </div>
+
+    <div class="a4-page bg-gray-50 p-12 flex flex-col relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-64 h-64 bg-vic-gold/10 rounded-full blur-3xl -z-10"></div>
+        <div class="absolute bottom-0 left-0 w-96 h-96 bg-vic-red/5 rounded-tr-full -z-10"></div>
+
+        <div class="text-center mb-12">
+            <h4 class="text-vic-gold font-bold uppercase tracking-widest text-xs mb-2">Đội ngũ Huấn luyện</h4>
+            <h2 class="text-4xl font-serif font-bold text-vic-red uppercase">Chuyên gia Đào tạo</h2>
+            <div class="w-20 h-1 bg-vic-gold mx-auto mt-4"></div>
+        </div>
+        
+        <div class="space-y-8 flex-1">
+            
+            <div class="bg-white rounded-3xl p-6 shadow-[0_10px_30px_rgba(0,0,0,0.05)] flex items-center gap-8 border border-white avoid-break hover:shadow-xl transition relative overflow-hidden">
+                <div class="absolute right-0 top-0 w-2 h-full bg-vic-red"></div>
+                <div class="w-36 h-36 rounded-full overflow-hidden border-4 border-vic-gold/30 p-1 shrink-0">
+                    <img src="assets/ms linh victoria.jpg" onerror="this.src='https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=400'" class="w-full h-full object-cover rounded-full">
+                </div>
+                <div>
+                    <h3 class="text-2xl font-bold font-serif text-vic-red mb-1">Ms. Nguyễn Thị Thùy Linh</h3>
+                    <p class="text-vic-gold font-bold text-xs tracking-widest uppercase mb-4 bg-yellow-50 inline-block px-3 py-1 rounded-full">Master Trainer - Chuyên gia cấp cao</p>
+                    <div class="text-sm text-gray-700 space-y-3">
+                        <div class="flex gap-3 items-start"><i class="fa-solid fa-building-columns text-vic-red mt-1"></i><p>Phó Trưởng Ban phụ trách Giảng dạy <strong>Victoria Institute</strong>. Cố vấn chiến lược cho các dự án đào tạo nhân lực trọng điểm.</p></div>
+                        <div class="flex gap-3 items-start"><i class="fa-solid fa-laptop-code text-vic-red mt-1"></i><p>Chuyên gia thiết kế trải nghiệm học tập số, từng giữ chức vụ chủ chốt tại <strong>HD Finance Group</strong>.</p></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-3xl p-6 shadow-[0_10px_30px_rgba(0,0,0,0.05)] flex items-center gap-8 border border-white avoid-break hover:shadow-xl transition relative overflow-hidden">
+                <div class="absolute right-0 top-0 w-2 h-full bg-vic-gold"></div>
+                <div class="w-36 h-36 rounded-full overflow-hidden border-4 border-gray-200 p-1 shrink-0">
+                    <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=400" class="w-full h-full object-cover rounded-full">
+                </div>
+                <div>
+                    <h3 class="text-2xl font-bold font-serif text-vic-red mb-1">ThS. Phạm Hoàng Anh</h3>
+                    <p class="text-vic-gold font-bold text-xs tracking-widest uppercase mb-4 bg-yellow-50 inline-block px-3 py-1 rounded-full">Senior Expert - Giảng viên Lãnh đạo</p>
+                    <div class="text-sm text-gray-700 space-y-3">
+                        <div class="flex gap-3 items-start"><i class="fa-solid fa-users-gear text-vic-red mt-1"></i><p>Hơn 12 năm kinh nghiệm đào tạo kỹ năng lãnh đạo và phát triển năng lực quản trị đội ngũ cấp cao.</p></div>
+                        <div class="flex gap-3 items-start"><i class="fa-solid fa-globe text-vic-red mt-1"></i><p>Chuyên gia tư vấn và huấn luyện nội bộ được săn đón bởi các <strong>Tập đoàn đa quốc gia (FMCG, Retail)</strong>.</p></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-3xl p-6 shadow-[0_10px_30px_rgba(0,0,0,0.05)] flex items-center gap-8 border border-white avoid-break hover:shadow-xl transition relative overflow-hidden">
+                <div class="absolute right-0 top-0 w-2 h-full bg-gray-800"></div>
+                <div class="w-36 h-36 rounded-full overflow-hidden border-4 border-gray-200 p-1 shrink-0">
+                    <img src="https://images.unsplash.com/photo-1607746882042-944635dfe10e?q=80&w=400" class="w-full h-full object-cover rounded-full">
+                </div>
+                <div>
+                    <h3 class="text-2xl font-bold font-serif text-vic-red mb-1">MBA. Trần Ngọc Minh</h3>
+                    <p class="text-gray-600 font-bold text-xs tracking-widest uppercase mb-4 bg-gray-100 inline-block px-3 py-1 rounded-full">L&D Strategist - Chiến lược Đào tạo</p>
+                    <div class="text-sm text-gray-700 space-y-3">
+                        <div class="flex gap-3 items-start"><i class="fa-solid fa-bullseye text-vic-red mt-1"></i><p>Vị chiến lược gia đứng sau các chương trình đào tạo doanh nghiệp thực chiến, tạo ra sự chuyển đổi kép về doanh thu.</p></div>
+                        <div class="flex gap-3 items-start"><i class="fa-solid fa-handshake text-vic-red mt-1"></i><p>Kiến tạo lộ trình L&D cho hơn <strong>20 tổ chức tài chính và công nghệ hàng đầu</strong> tại Việt Nam.</p></div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="flex justify-between mt-auto text-xs text-gray-400 border-t pt-4">
+            <span>KIẾN TẠO NGƯỜI DẪN ĐƯỜNG</span>
+            <span>06</span>
+        </div>
+    </div>
+
+    <div class="a4-page bg-vic-light p-12 flex flex-col relative justify-center items-center text-center overflow-hidden">
+        <div class="absolute inset-0 bg-white opacity-80 z-0"></div>
+        <div class="absolute top-0 right-0 w-1/2 h-full bg-[url('https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=1000')] bg-cover bg-center opacity-10"></div>
+        
+        <div class="relative z-10 max-w-xl w-full">
+            
+            <i class="fa-solid fa-medal text-5xl text-vic-gold mb-6 drop-shadow-md"></i>
+            <h2 class="text-4xl font-serif font-bold text-vic-red mb-3">Khoản Đầu Tư Cho Vị Thế</h2>
+            <p class="text-gray-600 mb-10 text-sm italic">"Chi phí lớn nhất không phải là việc tham gia khóa học, <br>mà là cái giá phải trả cho việc quản lý đội ngũ bằng bản năng."</p>
+            
+            <div class="bg-white rounded-3xl p-10 shadow-[0_20px_50px_rgba(149,25,27,0.1)] border border-red-50 relative mb-12">
+                <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-vic-red text-white text-xs font-bold px-6 py-2 rounded-full uppercase tracking-widest shadow-lg border-2 border-white">
+                    Trọn gói Khóa học TTT
+                </div>
+                
+                <div class="mb-6 mt-4">
+                    <span class="block text-gray-400 line-through text-lg font-medium">8.000.000 VNĐ</span>
+                    <span class="block text-6xl font-bold text-vic-red font-serif my-3 drop-shadow-sm">5.590.000 <span class="text-2xl font-sans font-medium text-gray-500">VNĐ</span></span>
+                    <span class="inline-block bg-green-50 text-green-700 text-xs font-bold px-3 py-1 rounded-full border border-green-200">Đã áp dụng hỗ trợ doanh nghiệp 30%</span>
+                </div>
+
+                <div class="w-full h-[1px] bg-gradient-to-r from-transparent via-gray-300 to-transparent my-6"></div>
+
+                <div class="text-sm text-left text-gray-700">
+                    <p class="font-bold font-serif text-lg mb-4 text-center text-vic-dark">Quyền lợi Vàng kèm theo:</p>
+                    <ul class="space-y-3">
+                        <li class="flex gap-3 items-start"><i class="fa-solid fa-check text-vic-gold mt-1"></i> <span>Trọn bộ <strong>Giáo án, Khung Logic & Toolkits</strong> độc quyền từ chuyên gia L&D.</span></li>
+                        <li class="flex gap-3 items-start"><i class="fa-solid fa-check text-vic-gold mt-1"></i> <span>Lệ phí cấp <strong>Chứng chỉ Master Trainer</strong> danh giá sau khóa học.</span></li>
+                        <li class="flex gap-3 items-start"><i class="fa-solid fa-check text-vic-gold mt-1"></i> <span>Tham gia tiệc Teabreak giao lưu cao cấp & Tài liệu In ấn trọn bộ.</span></li>
+                        <li class="flex gap-3 items-start"><i class="fa-solid fa-check text-vic-gold mt-1"></i> <span>Đặc quyền <strong>Cố vấn 1-1 hậu đào tạo</strong> trong vòng 30 ngày (Trị giá 5.000.000đ).</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-200 pt-8 mt-auto w-full text-left bg-white/50 p-6 rounded-2xl backdrop-blur-sm">
+                <div class="flex flex-col items-center mb-6 text-center">
+                    <img src="assets/logo Victoria ngang.png" alt="Logo" class="h-12 mb-2">
+                    <h4 class="font-bold text-xl font-serif text-vic-red tracking-wide">VICTORIA INSTITUTE</h4>
+                    <p class="text-xs text-vic-gold uppercase font-bold tracking-widest mt-1">Viện Công Nghệ & Tài Chính</p>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-y-4 gap-x-8 text-xs text-gray-700 font-medium">
+                    <div class="flex gap-3">
+                        <div class="w-8 h-8 rounded-full bg-red-50 flex items-center justify-center text-vic-red shrink-0"><i class="fa-solid fa-location-dot"></i></div>
+                        <p class="mt-1">Tòa nhà Galaxy Innovation Hub,<br>Khu Công Nghệ Cao, TP. HCM</p>
+                    </div>
+                    <div class="flex gap-3">
+                        <div class="w-8 h-8 rounded-full bg-red-50 flex items-center justify-center text-vic-red shrink-0"><i class="fa-solid fa-phone"></i></div>
+                        <p class="mt-1">Hotline / Zalo Tư vấn:<br><strong class="text-vic-red text-sm">0372.398.721</strong></p>
+                    </div>
+                    <div class="flex gap-3">
+                        <div class="w-8 h-8 rounded-full bg-red-50 flex items-center justify-center text-vic-red shrink-0"><i class="fa-solid fa-envelope"></i></div>
+                        <p class="mt-2">victoria@victoriainstitute.com.vn</p>
+                    </div>
+                    <div class="flex gap-3">
+                        <div class="w-8 h-8 rounded-full bg-red-50 flex items-center justify-center text-vic-red shrink-0"><i class="fa-solid fa-globe"></i></div>
+                        <p class="mt-2">www.victoriainstitute.com.vn</p>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+</body>
+</html>
