@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Victoria Institute - Train The Trainer</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Prata&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'victoria-red': '#95191b',
+                        'victoria-gold': '#D4AF37',
+                        'victoria-gold-hover': '#B5952F',
+                    },
+                    fontFamily: {
+                        sans: ['"Be Vietnam Pro"', 'sans-serif'],
+                        serif: ['"Prata"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        html { scroll-behavior: smooth; }
+        body { overflow-x: hidden; }
+
+        .nav-item-active {
+            border-bottom: 2px solid #D4AF37;
+            color: #95191b;
+        }
+        
+        /* Outline Text */
+        .text-stroke {
+            -webkit-text-stroke: 1px white;
+            color: transparent;
+        }
+
+        /* Marquee Animation */
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-100%); }
+        }
+        @keyframes marquee-reverse {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(0); }
+        }
+        .animate-marquee {
+            display: flex;
+            white-space: nowrap;
+            animation: marquee 60s linear infinite;
+        }
+        .animate-marquee-reverse {
+            display: flex;
+            white-space: nowrap;
+            animation: marquee-reverse 60s linear infinite;
+        }
+
+        /* Dropdown Animation */
+        .animate-fade-in-up {
+            animation: fadeInUp 0.3s ease-out forwards;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Pulse Gold */
+        @keyframes pulse-gold {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(212, 175, 55, 0); }
+        }
+        .animate-pulse-gold {
+            animation: pulse-gold 2s infinite;
+        }
+
+        /* Chatbot Custom Scrollbar */
+        .chat-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .chat-scroll::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+        }
+        .chat-scroll::-webkit-scrollbar-thumb {
+            background: #ccc; 
+            border-radius: 3px;
+        }
+        .chat-scroll::-webkit-scrollbar-thumb:hover {
+            background: #95191b; 
+        }
+        /* Typing animation */
+        .typing-dot {
+            animation: typing 1.4s infinite ease-in-out both;
+        }
+        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+        @keyframes typing {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1); }
+        }
+    </style>
+
+<section class="bg-victoria-red">
+    <div class="container mx-auto px-4 md:px-8 lg:px-16 pt-3 pb-1">
+        <div class="flex items-center text-white text-sm font-medium gap-2">
+
+            <a href="#" class="hover:opacity-80 transition">
+                <i class="fa-solid fa-house"></i>
+            </a>
+
+            <span>/</span>
+
+            <a href="#curriculum" class="hover:opacity-80 transition">
+                Đào tạo
+            </a>
+
+            <span>/</span>
+
+            <span class="text-gray-200">
+                Train The Trainer
+            </span>
+
+        </div>
+    </div>
+</section>
+</head>
+<body class="font-sans text-gray-800 antialiased bg-gray-50 pt-[120px] md:pt-[140px]">
+
+    <header class="fixed w-full top-0 z-50 bg-white shadow-md transition-all duration-300 h-[120px] md:h-[140px]">
+        <div class="container mx-auto px-4 md:px-8 lg:px-16 h-full flex items-center">
+            <a href="#" id="top" class="flex-shrink-0 mr-6 md:mr-10">
+                <img src="assets/logo Victoria ngang.png" alt="Victoria Institute Logo" class="h-20 md:h-24 w-auto object-contain">
+            </a>
+            <div class="flex-grow flex flex-col justify-center h-full py-4">
+                <div class="flex justify-end items-center gap-6 pb-3">
+                    <button class="text-black hover:text-victoria-red transition"><i class="fa-solid fa-magnifying-glass text-xl"></i></button>
+                    <a href="#register" class="bg-victoria-red text-white px-8 py-2 font-bold uppercase text-sm tracking-wider hover:bg-red-900 transition shadow-sm rounded-sm">LIÊN HỆ</a>
+                </div>
+                <div class="border-b border-gray-400 w-full mb-3"></div>
+                <nav class="hidden md:flex justify-end items-center gap-4 text-[13px] font-bold text-gray-800 uppercase tracking-tight">
+                    <a href="#" class="hover:text-victoria-red pb-1">Trang chủ</a><span class="text-gray-300">/</span>
+                    <div class="relative group"><a href="#" class="hover:text-victoria-red flex items-center gap-1 pb-1">Giới thiệu <i class="fa-solid fa-chevron-down text-[10px]"></i></a></div><span class="text-gray-300">/</span>
+                    <div class="relative group"><a href="#curriculum" class="hover:text-victoria-red flex items-center nav-item-active gap-1 pb-1">Đào tạo <i class="fa-solid fa-chevron-down text-[10px]"></i></a></div><span class="text-gray-300">/</span>
+                    <a href="#" class="hover:text-victoria-red pb-1">Nghiên cứu</a><span class="text-gray-300">/</span>
+                    <a href="#" class="hover:text-victoria-red pb-1">Hợp tác quốc tế</a><span class="text-gray-300">/</span>
+                    <a href="#" class="hover:text-victoria-red pb-1">Tin tức & Sự kiện</a>
+                </nav>
+                <button class="md:hidden self-end mt-2 text-victoria-red text-2xl"><i class="fa-solid fa-bars"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <section id="home" class="bg-victoria-red text-white py-8 md:py-12 relative">
+        <div class="absolute inset-0 overflow-hidden pointer-events-none">
+            <div class="absolute top-0 right-0 w-1/3 h-full bg-black opacity-10 skew-x-12"></div>
+        </div>
+        
+        <div class="container mx-auto px-4 md:px-8 lg:px-16 flex flex-col md:flex-row items-center gap-12 relative z-10">
+            <div class="md:w-1/2 space-y-6">
+                <span class="inline-block bg-victoria-gold text-white text-xs font-bold px-3 py-1 rounded uppercase tracking-wider mb-2">
+                    <i class="fa-solid fa-microphone-lines mr-1"></i> Kỹ năng Vàng cho Quản lý
+                </span>
+                
+                <h1 class="text-4xl md:text-5xl font-bold font-serif leading-tight">
+                    Train The Trainer <br> <span class="text-victoria-gold">Đào tạo Thực chiến</span>
+                </h1>
+                
+                <p class="text-lg md:text-xl text-gray-200 font-light max-w-lg">
+                Tại Victoria Institute, chúng tôi chuyển hóa những nhà quản lý và lãnh đạo trở thành những giảng viên xuất sắc – những người biết truyền cảm hứng và dẫn dắt sự phát triển đội ngũ. Các chương trình đào tạo được thiết kế toàn diện nhằm trang bị cho bạn kỹ năng vững chắc và sự tự tin để mang lại giá trị bền vững cho mọi học viên mà bạn sẽ dẫn dắt trong tương lai.
+                </p>
+
+                <div class="flex flex-wrap gap-4 text-sm font-medium text-gray-200">
+                    <div class="flex items-center gap-2"><i class="fa-solid fa-user-group"></i> Thực hành 70%</div>
+
+                    <div class="relative group">
+                        <button onclick="toggleSchedule(event)" class="flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/30 backdrop-blur-sm px-4 py-1 rounded-full transition cursor-pointer text-white">
+                            <i class="fa-regular fa-calendar text-victoria-gold"></i> 
+                            <span class="font-bold">Lịch khai giảng 2026</span>
+                            <i class="fa-solid fa-chevron-down text-xs ml-1 opacity-70"></i>
+                        </button>
+                        <div id="schedule-dropdown" class="hidden absolute top-full left-0 mt-2 w-80 bg-white text-gray-800 rounded-xl shadow-[0_20px_50px_rgba(0,0,0,0.5)] z-50 overflow-hidden animate-fade-in-up border border-gray-100 ring-4 ring-black/5">
+                            <div class="absolute -top-2 left-8 w-4 h-4 bg-victoria-red transform rotate-45"></div>
+                            <div class="bg-victoria-red text-white p-3 font-bold font-serif text-center relative z-10">
+                                LỊCH HỌC SẮP TỚI
+                            </div>
+                            <ul class="divide-y divide-gray-100 text-sm pt-2 bg-white relative z-10">
+                                <li class="p-4 hover:bg-red-50 transition flex justify-between items-center group/item cursor-pointer">
+                                    <div><span class="block font-bold text-victoria-red text-base">Tháng 03</span><span class="text-xs text-gray-500"><i class="fa-solid fa-location-dot mr-1"></i>Hồ Chí Minh</span></div>
+                                    <div class="text-right"><span class="block font-bold text-gray-800">15 & 16/03</span><span class="text-xs text-green-600 font-bold bg-green-100 px-2 py-0.5 rounded-full">Sắp mở</span></div>
+                                </li>
+                                <li class="p-4 hover:bg-red-50 transition flex justify-between items-center group/item cursor-pointer">
+                                    <div><span class="block font-bold text-victoria-red text-base">Tháng 05</span><span class="text-xs text-gray-500"><i class="fa-solid fa-location-dot mr-1"></i>Hà Nội</span></div>
+                                    <div class="text-right"><span class="block font-bold text-gray-800">10 & 11/05</span><span class="text-xs text-blue-600 font-bold bg-blue-100 px-2 py-0.5 rounded-full">Đăng ký sớm</span></div>
+                                </li>
+                                <li class="p-4 hover:bg-red-50 transition flex justify-between items-center group/item cursor-pointer">
+                                    <div><span class="block font-bold text-victoria-red text-base">Tháng 07</span><span class="text-xs text-gray-500"><i class="fa-solid fa-location-dot mr-1"></i>Hồ Chí Minh</span></div>
+                                    <div class="text-right"><span class="block font-bold text-gray-800">22 & 23/07</span><span class="text-xs text-gray-500 bg-gray-100 px-2 py-0.5 rounded-full">Dự kiến</span></div>
+                                </li>
+                            </ul>
+                            <div class="bg-gray-50 p-3 text-center border-t relative z-10">
+                                <a href="#register" class="text-xs font-bold text-victoria-red hover:underline">Xem toàn bộ lịch 2026 <i class="fa-solid fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-4 pt-4">
+                    <button onclick="openModal()" class="px-8 py-3 bg-victoria-gold text-white font-bold rounded shadow-lg hover:bg-victoria-gold-hover hover:scale-105 transition transform text-center cursor-pointer">
+                        Đăng ký ngay - Ưu đãi 30%
+                    </button>
+                    <button onclick="openPaymentModal()" class="px-8 py-3 bg-white text-victoria-red font-bold rounded shadow-lg hover:bg-gray-100 hover:scale-105 transition transform text-center cursor-pointer border-2 border-victoria-red">
+                        Thanh toán ngay
+                    </button>
+                </div>
+            </div>
+
+            <div class="md:w-1/2 w-full">
+                <div class="relative rounded-xl overflow-hidden shadow-2xl border-4 border-victoria-gold/30 aspect-video group bg-black">
+                    <video class="w-full h-full object-cover" controls poster="assets/Thumbnail Victoria Institute.png">
+                        <source src="assets/Train The Trainer.mp4" type="video/mp4">
+                        Trình duyệt của bạn không hỗ trợ thẻ video.
+                    </video>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4 md:px-8 lg:px-16 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold font-serif text-victoria-red mb-12">Victoria Institute nâng tầm bản lĩnh Trainer của bạn</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="p-8 bg-gray-50 rounded-xl shadow-sm hover:shadow-md transition border-t-4 border-victoria-red">
+                    <div class="w-14 h-14 bg-red-100 text-victoria-red rounded-full flex items-center justify-center mx-auto mb-6 text-2xl"><i class="fa-solid fa-head-side-virus"></i></div>
+                    <h3 class="text-xl font-bold mb-3 font-serif">Hệ thống hóa tư duy & Công cụ dẫn giảng hiện đại</h3>
+                    <p class="text-gray-600 text-sm mb-4">Thay vì chỉ học kỹ năng lẻ tẻ, chương trình giúp bạn làm chủ "bộ công thức" chuẩn hóa từ khâu lên outline, xây dựng kịch bản đến áp dụng các phương pháp giảng dạy hiện đại. Những kiến thức này được đúc kết thành các quy trình dễ nhớ, dễ áp dụng, giúp bạn sở hữu nghệ thuật dẫn giảng thu hút và đạt hiệu quả đào tạo cao nhất.</p>
+                </div>
+                <div class="p-8 bg-gray-50 rounded-xl shadow-sm hover:shadow-md transition border-t-4 border-victoria-gold">
+                    <div class="w-14 h-14 bg-yellow-100 text-victoria-gold rounded-full flex items-center justify-center mx-auto mb-6 text-2xl"><i class="fa-solid fa-person-chalkboard"></i></div>
+                    <h3 class="text-xl font-bold mb-3 font-serif">Đột phá kỹ năng điều phối & Quản trị lớp học thực chiến</h3>
+                    <p class="text-gray-600 text-sm mb-4">Bạn sẽ không dừng lại ở lý thuyết mà được trực tiếp thực hành các kỹ năng điều phối, tổ chức và quản lý lớp học. Khóa học giúp bạn biết cách tạo dựng môi trường học tập sôi nổi, giải quyết các thách thức thực tế ngay tại lớp, từ đó tự tin dẫn dắt học viên chuyển đổi từ "biết" sang "làm được".</p>
+                </div>
+                <div class="p-8 bg-gray-50 rounded-xl shadow-sm hover:shadow-md transition border-t-4 border-victoria-red">
+                    <div class="w-14 h-14 bg-red-100 text-victoria-red rounded-full flex items-center justify-center mx-auto mb-6 text-2xl"><i class="fa-solid fa-file-powerpoint"></i></div>
+                    <h3 class="text-xl font-bold mb-3 font-serif">Thụ hưởng tinh hoa từ Chuyên gia & Mạng lưới Trainer chuyên nghiệp</h3>
+                    <p class="text-gray-600 text-sm mb-4">Cơ hội hiếm có để tiếp nhận bí quyết thực tiễn đúc kết từ 22 năm kinh nghiệm tại các tập đoàn đa quốc gia (Unilever, Coca Cola, Bayer...). Đồng thời, đây là nhịp cầu để bạn kết nối, trao đổi kinh nghiệm cùng cộng đồng Trainer từ các doanh nghiệp khác, xây dựng mạng lưới quan hệ bền vững cho sự phát triển nghề nghiệp lâu dài.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="curriculum" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4 md:px-8 lg:px-16 max-w-5xl">
+            <h2 class="text-3xl md:text-4xl font-bold font-serif text-center text-gray-800 mb-12">Lộ trình 7 Module trở thành Master Trainer</h2>
+            <div class="space-y-4">
+
+    <details class="group bg-white rounded-lg shadow-sm overflow-hidden open:ring-2 open:ring-victoria-red/20 transition" open>
+        <summary class="flex justify-between items-center p-6 cursor-pointer list-none bg-white hover:bg-gray-50 transition">
+            <div class="flex items-center gap-4">
+                <span class="bg-victoria-red text-white w-8 h-8 flex items-center justify-center rounded font-bold">1</span>
+                <span class="font-bold text-lg font-serif text-gray-800 group-open:text-victoria-red">
+                    MODULE 1: IDENTIFY – Định danh bản sắc
+                </span>
+            </div>
+            <i class="fa-solid fa-chevron-down text-gray-400 group-open:rotate-180 transition duration-300"></i>
+        </summary>
+        <div class="px-6 pb-6 pt-2 border-t border-gray-100">
+            <ul class="space-y-2 text-gray-600 ml-12 list-disc">
+                <li>Chân dung Trainer kiệt xuất – Giải mã bộ tiêu chuẩn vàng.</li>
+                <li>07 Nấc thang danh vọng – Xác định vị trí của bạn.</li>
+                <li>Kiến tạo lộ trình từ “biết việc” đến “truyền lửa”.</li>
+            </ul>
+        </div>
+    </details>
+
+    <details class="group bg-white rounded-lg shadow-sm overflow-hidden open:ring-2 open:ring-victoria-red/20 transition">
+        <summary class="flex justify-between items-center p-6 cursor-pointer list-none bg-white hover:bg-gray-50 transition">
+            <div class="flex items-center gap-4">
+                <span class="bg-victoria-red text-white w-8 h-8 flex items-center justify-center rounded font-bold">2</span>
+                <span class="font-bold text-lg font-serif text-gray-800 group-open:text-victoria-red">
+                    MODULE 2: VERIFY – Soi chiếu năng lực
+                </span>
+            </div>
+            <i class="fa-solid fa-chevron-down text-gray-400 group-open:rotate-180 transition duration-300"></i>
+        </summary>
+        <div class="px-6 pb-6 pt-2 border-t border-gray-100">
+            <ul class="space-y-2 text-gray-600 ml-12 list-disc">
+                <li>Phẫu thuật kỹ năng đứng lớp.</li>
+                <li>Nghệ thuật điều phối giọng nói và nhịp điệu.</li>
+                <li>Ngôn ngữ hình thể quyền năng.</li>
+            </ul>
+        </div>
+    </details>
+
+    <details class="group bg-white rounded-lg shadow-sm overflow-hidden open:ring-2 open:ring-victoria-red/20 transition">
+        <summary class="flex justify-between items-center p-6 cursor-pointer list-none bg-white hover:bg-gray-50 transition">
+            <div class="flex items-center gap-4">
+                <span class="bg-victoria-red text-white w-8 h-8 flex items-center justify-center rounded font-bold">3</span>
+                <span class="font-bold text-lg font-serif text-gray-800 group-open:text-victoria-red">
+                    MODULE 3: METHODS – Mật mã đào tạo thực chiến
+                </span>
+            </div>
+            <i class="fa-solid fa-chevron-down text-gray-400 group-open:rotate-180 transition duration-300"></i>
+        </summary>
+        <div class="px-6 pb-6 pt-2 border-t border-gray-100">
+            <ul class="space-y-2 text-gray-600 ml-12 list-disc">
+                <li>04 Trụ cột vàng – Tư duy đào tạo hiện đại.</li>
+                <li>Kỹ thuật thiết kế trải nghiệm học tập.</li>
+                <li>Bộ công cụ đo lường sự thay đổi của học viên.</li>
+            </ul>
+        </div>
+    </details>
+
+    <details class="group bg-white rounded-lg shadow-sm overflow-hidden open:ring-2 open:ring-victoria-red/20 transition">
+        <summary class="flex justify-between items-center p-6 cursor-pointer list-none bg-white hover:bg-gray-50 transition">
+            <div class="flex items-center gap-4">
+                <span class="bg-victoria-red text-white w-8 h-8 flex items-center justify-center rounded font-bold">4</span>
+                <span class="font-bold text-lg font-serif text-gray-800 group-open:text-victoria-red">
+                    MODULE 4: PROGRAM DESIGN – Kịch bản tri thức
+                </span>
+            </div>
+            <i class="fa-solid fa-chevron-down text-gray-400 group-open:rotate-180 transition duration-300"></i>
+        </summary>
+        <div class="px-6 pb-6 pt-2 border-t border-gray-100">
+            <ul class="space-y-2 text-gray-600 ml-12 list-disc">
+                <li>TNA – Đọc vị nhu cầu đào tạo.</li>
+                <li>Xây dựng khung xương bài giảng logic.</li>
+                <li>Phát triển nội dung & học liệu chuyên sâu.</li>
+            </ul>
+        </div>
+    </details>
+
+    <details class="group bg-white rounded-lg shadow-sm overflow-hidden open:ring-2 open:ring-victoria-red/20 transition">
+        <summary class="flex justify-between items-center p-6 cursor-pointer list-none bg-white hover:bg-gray-50 transition">
+            <div class="flex items-center gap-4">
+                <span class="bg-victoria-red text-white w-8 h-8 flex items-center justify-center rounded font-bold">5</span>
+                <span class="font-bold text-lg font-serif text-gray-800 group-open:text-victoria-red">
+                    MODULE 5: PERFORM – Trình diễn & làm chủ sân khấu
+                </span>
+            </div>
+            <i class="fa-solid fa-chevron-down text-gray-400 group-open:rotate-180 transition duration-300"></i>
+        </summary>
+        <div class="px-6 pb-6 pt-2 border-t border-gray-100">
+            <ul class="space-y-2 text-gray-600 ml-12 list-disc">
+                <li>Kỹ thuật điều phối lớp học đỉnh cao.</li>
+                <li>Quản trị năng lượng xuyên suốt buổi đào tạo.</li>
+                <li>Xử lý tình huống và học viên khó.</li>
+            </ul>
+        </div>
+    </details>
+
+    <details class="group bg-white rounded-lg shadow-sm overflow-hidden open:ring-2 open:ring-victoria-red/20 transition">
+        <summary class="flex justify-between items-center p-6 cursor-pointer list-none bg-white hover:bg-gray-50 transition">
+            <div class="flex items-center gap-4">
+                <span class="bg-victoria-red text-white w-8 h-8 flex items-center justify-center rounded font-bold">6</span>
+                <span class="font-bold text-lg font-serif text-gray-800 group-open:text-victoria-red">
+                    MODULE 6: RESOURCES – Hộ pháp công nghệ
+                </span>
+            </div>
+            <i class="fa-solid fa-chevron-down text-gray-400 group-open:rotate-180 transition duration-300"></i>
+        </summary>
+        <div class="px-6 pb-6 pt-2 border-t border-gray-100">
+            <ul class="space-y-2 text-gray-600 ml-12 list-disc">
+                <li>Tư duy thiết kế Slide chuyên nghiệp.</li>
+                <li>Làm chủ thiết bị & công nghệ đào tạo.</li>
+                <li>Nghệ thuật quản trị thời gian hiệu quả.</li>
+            </ul>
+        </div>
+    </details>
+
+    <details class="group bg-white rounded-lg shadow-sm overflow-hidden open:ring-2 open:ring-victoria-red/20 transition">
+        <summary class="flex justify-between items-center p-6 cursor-pointer list-none bg-white hover:bg-gray-50 transition">
+            <div class="flex items-center gap-4">
+                <span class="bg-victoria-red text-white w-8 h-8 flex items-center justify-center rounded font-bold">7</span>
+                <span class="font-bold text-lg font-serif text-gray-800 group-open:text-victoria-red">
+                    MODULE 7: OSCAR – Thời khắc tỏa sáng
+                </span>
+            </div>
+            <i class="fa-solid fa-chevron-down text-gray-400 group-open:rotate-180 transition duration-300"></i>
+        </summary>
+        <div class="px-6 pb-6 pt-2 border-t border-gray-100">
+            <ul class="space-y-2 text-gray-600 ml-12 list-disc">
+                <li>Thực hành thao giảng chuyên sâu.</li>
+                <li>Tranh giải Oscar Trainer.</li>
+                <li>Vinh danh & cam kết phát triển bền vững.</li>
+            </ul>
+        </div>
+    </details>
+
+</div>
+<div class="text-center mt-12">
+    <a href="https://victoria-landingpage.netlify.app/gioithieukhoahoc.html"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="inline-flex items-center gap-3 bg-victoria-red text-white px-8 py-4 rounded-lg font-bold tracking-wide shadow-md hover:shadow-lg hover:scale-105 transition duration-300">
+
+        <i class="fa-solid fa-file-arrow-down"></i>
+        TẢI BROCHURE KHÓA HỌC
+
+    </a>
+</div>
+
+
+        </div>
+    </section>
+
+<section id="instructor" class="py-16 bg-victoria-red overflow-hidden relative">
+    <div class="container mx-auto px-6 lg:px-16 relative">
+        
+        <div class="text-center mb-16 md:mb-24 relative z-10">
+            <h4 class="text-victoria-gold font-bold uppercase tracking-widest mb-3">đội ngũ huấn luyện</h4>
+            <h2 class="text-4xl font-serif font-bold text-white uppercase leading-tight">chuyên gia đào tạo victoria</h2>
+        </div>
+
+        <div id="carouselContainer" class="relative max-w-5xl mx-auto min-h-[650px] md:min-h-[350px]">
+            <div id="fadeCarousel" class="relative w-full h-full">
+
+                <div class="carousel-item absolute top-0 left-0 w-full h-full opacity-100 transition-opacity duration-1000 ease-in-out z-20">
+                    <div class="flex flex-col md:flex-row items-center justify-center">
+                        <div class="relative z-30 md:-mr-24 shrink-0"> 
+                            <div class="w-64 h-64 md:w-80 md:h-80 rounded-full border-8 border-victoria-gold shadow-2xl overflow-hidden bg-white">
+                                <img src="assets/ms linh victoria.jpg" class="w-full h-full object-cover">
+                            </div>
+                            <div class="absolute bottom-4 left-0 bg-victoria-gold text-victoria-red px-4 py-2 rounded-full shadow-xl z-40 flex items-center gap-2 font-bold text-xs md:text-sm">
+                                <i class="fa-solid fa-award"></i> <span>Master Trainer</span>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-3xl p-8 md:pl-32 md:pr-12 pt-16 md:py-12 text-center md:text-left shadow-2xl flex-1 mt-[-60px] md:mt-0">
+                            <h3 class="text-3xl font-bold font-serif text-victoria-red mb-2">Ms. Nguyễn Thị Thùy Linh</h3>
+                            <p class="text-victoria-gold font-semibold mb-4 text-sm tracking-widest uppercase">Chuyên gia cấp cao</p>
+                            <p class="text-gray-600 italic mb-6 font-serif border-l-4 border-victoria-gold pl-4">"Đào tạo không phải là lấp đầy một chiếc thùng, mà là thắp lên một ngọn lửa."</p>
+                            <div class="grid gap-3 text-gray-700 text-sm">
+                                <div class="flex items-start gap-3"><i class="fa-solid fa-building-columns text-victoria-red mt-1"></i><span>Phó Trưởng Ban phụ trách Giảng dạy <strong>Victoria Institute</strong>.</span></div>
+                                <div class="flex items-start gap-3"><i class="fa-solid fa-laptop-code text-victoria-red mt-1"></i><span>Chuyên gia thiết kế trải nghiệm học tập số tại <strong>HD Finance Group</strong>.</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="carousel-item absolute top-0 left-0 w-full h-full opacity-0 transition-opacity duration-1000 ease-in-out z-10">
+                    <div class="flex flex-col md:flex-row items-center justify-center">
+                        <div class="relative z-30 md:-mr-24 shrink-0"> 
+                            <div class="w-64 h-64 md:w-80 md:h-80 rounded-full border-8 border-victoria-gold shadow-2xl overflow-hidden bg-white">
+                                <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=800" class="w-full h-full object-cover">
+                            </div>
+                            <div class="absolute bottom-4 left-0 bg-victoria-gold text-victoria-red px-4 py-2 rounded-full shadow-xl z-40 flex items-center gap-2 font-bold text-xs md:text-sm">
+                                <i class="fa-solid fa-award"></i> <span>Senior Expert</span>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-3xl p-8 md:pl-32 md:pr-12 pt-16 md:py-12 text-center md:text-left shadow-2xl flex-1 mt-[-60px] md:mt-0">
+                            <h3 class="text-3xl font-bold font-serif text-victoria-red mb-2">ThS. Phạm Hoàng Anh</h3>
+                            <p class="text-victoria-gold font-semibold mb-4 text-sm tracking-widest uppercase">Giảng viên Lãnh đạo</p>
+                            <p class="text-gray-600 italic mb-6 font-serif border-l-4 border-victoria-gold pl-4">“Một giảng viên giỏi không chỉ truyền đạt kiến thức, mà tạo ra sự chuyển hóa.”</p>
+                            <div class="grid gap-3 text-gray-700 text-sm">
+                                <div class="flex items-start gap-3"><i class="fa-solid fa-building-columns text-victoria-red mt-1"></i><span>Hơn 12 năm kinh nghiệm đào tạo kỹ năng lãnh đạo và phát triển đội ngũ.</span></div>
+                                <div class="flex items-start gap-3"><i class="fa-solid fa-globe text-victoria-red mt-1"></i><span>Chuyên gia tư vấn và huấn luyện nội bộ cho các <strong>Tập đoàn đa quốc gia</strong>.</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="carousel-item absolute top-0 left-0 w-full h-full opacity-0 transition-opacity duration-1000 ease-in-out z-10">
+                    <div class="flex flex-col md:flex-row items-center justify-center">
+                        <div class="relative z-30 md:-mr-24 shrink-0"> 
+                            <div class="w-64 h-64 md:w-80 md:h-80 rounded-full border-8 border-victoria-gold shadow-2xl overflow-hidden bg-white">
+                                <img src="https://images.unsplash.com/photo-1607746882042-944635dfe10e?q=80&w=800" class="w-full h-full object-cover">
+                            </div>
+                            <div class="absolute bottom-4 left-0 bg-victoria-gold text-victoria-red px-4 py-2 rounded-full shadow-xl z-40 flex items-center gap-2 font-bold text-xs md:text-sm">
+                                <i class="fa-solid fa-award"></i> <span>L&D Strategist</span>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-3xl p-8 md:pl-32 md:pr-12 pt-16 md:py-12 text-center md:text-left shadow-2xl flex-1 mt-[-60px] md:mt-0">
+                            <h3 class="text-3xl font-bold font-serif text-victoria-red mb-2">MBA. Trần Ngọc Minh</h3>
+                            <p class="text-victoria-gold font-semibold mb-4 text-sm tracking-widest uppercase">Chiến lược đào tạo</p>
+                            <p class="text-gray-600 italic mb-6 font-serif border-l-4 border-victoria-gold pl-4">“Đào tạo hiệu quả là khi người học hành động ngay sau lớp học.”</p>
+                            <div class="grid gap-3 text-gray-700 text-sm">
+                                <div class="flex items-start gap-3"><i class="fa-solid fa-building-columns text-victoria-red mt-1"></i><span>Chuyên gia chiến lược đào tạo doanh nghiệp thực chiến.</span></div>
+                                <div class="flex items-start gap-3"><i class="fa-solid fa-handshake text-victoria-red mt-1"></i><span>Tư vấn và thiết kế lộ trình L&D cho hơn <strong>20 tổ chức hàng đầu</strong> tại Việt Nam.</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <button id="prevBtn" class="absolute left-[-15px] md:left-[-60px] top-1/2 -translate-y-1/2 z-30 bg-white hover:bg-victoria-gold hover:text-white text-victoria-red w-12 h-12 rounded-full shadow-2xl transition-all flex items-center justify-center">
+                <i class="fa-solid fa-chevron-left text-xl"></i>
+            </button>
+            <button id="nextBtn" class="absolute right-[-15px] md:right-[-60px] top-1/2 -translate-y-1/2 z-30 bg-white hover:bg-victoria-gold hover:text-white text-victoria-red w-12 h-12 rounded-full shadow-2xl transition-all flex items-center justify-center">
+                <i class="fa-solid fa-chevron-right text-xl"></i>
+            </button>
+
+            <div id="indicatorContainer" class="flex justify-center gap-3 mt-12 relative z-10"></div>
+        </div>
+    </div>
+</section>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const items = document.querySelectorAll('#instructor .carousel-item');
+    const container = document.getElementById('carouselContainer');
+    const indicatorContainer = document.getElementById('indicatorContainer');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    
+    let currentIndex = 0;
+    let timer = null;
+
+    // 1. Tự sinh chấm tròn dựa trên số lượng slide
+    items.forEach((_, i) => {
+        const dot = document.createElement('span');
+        dot.className = `indicator w-3 h-3 rounded-full cursor-pointer transition-all duration-300 ${i === 0 ? 'bg-victoria-gold w-8' : 'bg-white/30'}`;
+        dot.addEventListener('click', () => showSlide(i));
+        indicatorContainer.appendChild(dot);
+    });
+
+    const indicators = document.querySelectorAll('.indicator');
+
+    function showSlide(index) {
+        currentIndex = (index + items.length) % items.length;
+        items.forEach((item, i) => {
+            if (i === currentIndex) {
+                item.style.opacity = "1";
+                item.style.zIndex = "20";
+                indicators[i].classList.replace('bg-white/30', 'bg-victoria-gold');
+                indicators[i].classList.add('w-8');
+            } else {
+                item.style.opacity = "0";
+                item.style.zIndex = "10";
+                indicators[i].classList.replace('bg-victoria-gold', 'bg-white/30');
+                indicators[i].classList.remove('w-8');
+            }
+        });
+    }
+
+    function startTimer() {
+        timer = setInterval(() => showSlide(currentIndex + 1), 5000);
+    }
+
+    nextBtn.addEventListener('click', () => { showSlide(currentIndex + 1); startTimer(); });
+    prevBtn.addEventListener('click', () => { showSlide(currentIndex - 1); startTimer(); });
+    
+    container.addEventListener('mouseenter', () => clearInterval(timer));
+    container.addEventListener('mouseleave', startTimer);
+
+    startTimer();
+});
+</script>
+<script>
+    const slides = document.querySelectorAll(".carousel-item");
+    const indicators = document.querySelectorAll(".indicator");
+    const prevBtn2 = document.getElementById("prevBtn");
+    const nextBtn2 = document.getElementById("nextBtn");
+    const carousel = document.getElementById("fadeCarousel");
+
+    let current = 0;
+    let interval = setInterval(nextSlide, 5000);
+
+    function showSlide2(index) {
+        slides.forEach((slide, i) => {
+            slide.style.opacity = i === index ? "1" : "0";
+        });
+
+        indicators.forEach((dot, i) => {
+            dot.classList.toggle("bg-victoria-red", i === index);
+            dot.classList.toggle("bg-gray-300", i !== index);
+        });
+
+        current = index;
+    }
+
+    function nextSlide() {
+        let next = (current + 1) % slides.length;
+        showSlide2(next);
+    }
+
+    function prevSlide() {
+        let prev = (current - 1 + slides.length) % slides.length;
+        showSlide2(prev);
+    }
+
+    nextBtn2.addEventListener("click", nextSlide);
+    prevBtn2.addEventListener("click", prevSlide);
+
+    indicators.forEach((dot, index) => {
+        dot.addEventListener("click", () => showSlide2(index));
+    });
+
+    carousel.addEventListener("mouseenter", () => clearInterval(interval));
+    carousel.addEventListener("mouseleave", () => {
+        interval = setInterval(nextSlide, 5000);
+    });
+</script>
+
+
+    <section id="register" class="py-20 bg-gray-900 text-white relative">
+        <div class="container mx-auto px-4 md:px-8 lg:px-16 max-w-4xl text-center">
+            <h2 class="text-3xl md:text-4xl font-bold font-serif mb-2 text-white">Khoản đầu tư cho Sự nghiệp</h2>
+            <p class="text-gray-400 mb-10">Sở hữu kỹ năng trọn đời chỉ với một khóa học.</p>
+            <div class="bg-white text-gray-800 rounded-2xl p-8 md:p-12 shadow-2xl border-4 border-victoria-gold relative overflow-hidden">
+                <div class="absolute top-0 right-0 bg-victoria-red text-white text-xs font-bold px-8 py-2 transform rotate-45 translate-x-8 translate-y-4 shadow-md">ƯU ĐÃI 30%</div>
+                <div class="mb-6"><span class="block text-gray-500 line-through text-lg">8.000.000đ</span><span class="block text-5xl md:text-6xl font-bold text-victoria-red font-serif my-2">5.590.000đ</span></div>
+                <button onclick="openModal()" class="w-full md:w-auto px-12 py-4 bg-victoria-red text-white font-bold text-xl rounded shadow-lg hover:bg-red-800 transition transform hover:-translate-y-1 mb-6 cursor-pointer">ĐĂNG KÝ GIỮ CHỖ NGAY</button>
+            </div>
+        </div>
+    </section>
+
+    <footer class="relative bg-victoria-red text-white pt-32 pb-10 overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://vcdn-kinhdoanh.vnecdn.net/2022/08/16/HDBank-1-1660643486.jpg" alt="Background" class="w-full h-full object-cover object-center opacity-20 grayscale contrast-125">
+            <div class="absolute inset-0 bg-victoria-red/90 mix-blend-multiply"></div>
+        </div>
+
+        <div class="absolute top-0 left-0 w-full z-10 flex flex-col justify-center select-none pointer-events-none overflow-hidden pt-8">
+            <div class="animate-marquee flex gap-6 mb-2">
+                <div class="flex gap-6 text-3xl md:text-5xl font-bold font-serif tracking-tighter">
+                    <span class="text-white">VICTORIA</span><span class="text-stroke font-sans">INSTITUTE</span>
+                    <span class="text-white">VICTORIA</span><span class="text-stroke font-sans">INSTITUTE</span>
+                    <span class="text-white">VICTORIA</span><span class="text-stroke font-sans">INSTITUTE</span>
+                    <span class="text-white">VICTORIA</span><span class="text-stroke font-sans">INSTITUTE</span>
+                </div>
+                <div class="flex gap-6 text-3xl md:text-5xl font-bold font-serif tracking-tighter">
+                    <span class="text-white">VICTORIA</span><span class="text-stroke font-sans">INSTITUTE</span>
+                    <span class="text-white">VICTORIA</span><span class="text-stroke font-sans">INSTITUTE</span>
+                    <span class="text-white">VICTORIA</span><span class="text-stroke font-sans">INSTITUTE</span>
+                    <span class="text-white">VICTORIA</span><span class="text-stroke font-sans">INSTITUTE</span>
+                </div>
+            </div>
+            <div class="animate-marquee-reverse flex gap-6"> 
+                <div class="flex gap-6 text-3xl md:text-5xl font-bold font-serif tracking-tighter">
+                    <span class="text-white">VICTORIA</span><span class="text-stroke font-sans">INSTITUTE</span>
+                    <span class="text-white">VICTORIA</span><span class="text-stroke font-sans">INSTITUTE</span>
+                    <span class="text-white">VICTORIA</span><span class="text-stroke font-sans">INSTITUTE</span>
+                    <span class="text-white">VICTORIA</span><span class="text-stroke font-sans">INSTITUTE</span>
+                </div>
+                <div class="flex gap-6 text-3xl md:text-5xl font-bold font-serif tracking-tighter">
+                    <span class="text-white">VICTORIA</span><span class="text-stroke font-sans">INSTITUTE</span>
+                    <span class="text-white">VICTORIA</span><span class="text-stroke font-sans">INSTITUTE</span>
+                    <span class="text-white">VICTORIA</span><span class="text-stroke font-sans">INSTITUTE</span>
+                    <span class="text-white">VICTORIA</span><span class="text-stroke font-sans">INSTITUTE</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="container mx-auto px-4 md:px-8 lg:px-16 grid md:grid-cols-3 gap-8 relative z-20 mt-24">
+            <div>
+                <h3 class="font-serif font-bold text-2xl mb-6">Thông tin về chúng tôi</h3>
+                <ul class="space-y-3 text-sm md:text-base font-light leading-relaxed opacity-90">
+                    <li>Địa chỉ 1: Tòa nhà Galaxy Innovation Hub, Đường D1, Khu Công Nghệ Cao, TP. HCM</li>
+                    <li>Địa chỉ 2: Tòa nhà đào tạo Hàng Không Vietjet, Khu Công Nghệ Cao, TP. HCM</li>
+                    <li>Mail: victoria@victoriainstitute.com.vn</li>
+                </ul>
+                <a href="#top" class="inline-block mt-6 text-sm font-medium hover:underline text-victoria-gold">Về đầu trang <i class="fa-solid fa-arrow-up ml-1"></i></a>
+            </div>
+            <div>
+                <h3 class="font-serif font-bold text-2xl mb-6">Vì sao chọn Victoria Institute?</h3>
+                <ul class="space-y-3 text-sm md:text-base font-light">
+                    <li><a href="#" class="hover:text-victoria-gold transition">Về chúng tôi</a></li>
+                    <li><a href="#curriculum" class="hover:text-victoria-gold transition">Đào tạo & Huấn luyện</a></li>
+                    <li><a href="#" class="hover:text-victoria-gold transition">Hợp tác quốc tế</a></li>
+                    <li><a href="#" class="hover:text-victoria-gold transition">Tin tức & Sự kiện</a></li>
+                    <li><a href="#" class="hover:text-victoria-gold transition">Tuyển dụng</a></li>
+                </ul>
+            </div>
+            <div>
+                <div class="rounded-xl overflow-hidden shadow-2xl border-2 border-white/20 mb-4 bg-white">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3918.473634149767!2d106.79979377488383!3d10.85153285780287!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31752731176b07b1%3A0xb752b24b379fc768!2sGalaxy%20Innovation%20Hub!5e0!3m2!1svi!2s!4v1700000000000!5m2!1svi!2s" width="100%" height="200" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+                <a href="https://maps.app.goo.gl/trXDoJwmneJR46nB9" 
+   target="_blank" 
+   rel="noopener noreferrer"
+   class="inline-flex items-center px-6 py-3 bg-white text-victoria-red font-bold rounded-full shadow-lg hover:bg-gray-100 transition group w-full justify-center">
+    ĐI ĐẾN BẢN ĐỒ 
+    <i class="fa-solid fa-location-arrow ml-2 group-hover:translate-x-1 transition"></i>
+</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    // --- BACK TO TOP LOGIC ---
+    window.onscroll = function() {
+        const btn = document.getElementById('backToTop');
+        if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+            btn?.classList.remove('opacity-0', 'invisible');
+            btn?.classList.add('opacity-100', 'visible');
+        } else {
+            btn?.classList.add('opacity-0', 'invisible');
+            btn?.classList.remove('opacity-100', 'visible');
+        }
+    };
+    </script>
+</body>
+</html>
+
+<div class="fixed bottom-0 left-0 w-full bg-white border-t shadow-[0_-4px_10px_rgba(0,0,0,0.1)] p-2 flex items-center gap-2 md:hidden z-[90]">
+    <div class="shrink-0 flex flex-col justify-center px-1">
+        <span class="text-[10px] text-gray-400 line-through">8.000k</span>
+        <span class="text-sm font-bold text-victoria-red leading-tight">5.590k</span>
+    </div>
+
+    <button onclick="openPaymentModal()" class="flex-1 bg-white text-victoria-red border border-victoria-red px-1 py-2.5 rounded font-bold text-[12px] sm:text-sm hover:bg-red-50 transition uppercase">
+        Thanh toán
+    </button>
+
+    <button onclick="openModal()" class="flex-1 bg-victoria-gold text-white px-1 py-2.5 rounded font-bold text-[12px] sm:text-sm hover:bg-victoria-gold-hover transition shadow-md uppercase">
+        Đăng ký
+    </button>
+</div>
+
+    <div class="fixed bottom-8 md:bottom-20 right-4 z-50 flex flex-col gap-3 items-end">
+        <body id="top" class="scroll-smooth"> <a href="#top" 
+   id="backToTop"
+   class="fixed bottom-8 right-8 w-12 h-12 bg-black/50 hover:bg-victoria-red text-white rounded-full flex items-center justify-center shadow-lg transition-all duration-300 z-[9999] opacity-0 invisible">
+    <i class="fa-solid fa-chevron-up"></i>
+</a>
+        <a href="https://zalo.me/0372398721" 
+   target="_blank" 
+   rel="noopener noreferrer"
+   class="w-14 h-14 bg-blue-600 rounded-full flex items-center justify-center shadow-lg text-white text-2xl animate-pulse-gold">
+   <span class="font-bold text-xs">Zalo</span>
+</a>
+        <a href="javascript:void(0)" 
+           onclick="toggleChat()"
+           class="w-14 h-14 bg-victoria-red rounded-full flex items-center justify-center shadow-lg text-white text-2xl animate-pulse-gold cursor-pointer hover:scale-110 transition">
+            <i class="fa-solid fa-comments"></i>
+        </a>
+    </div>
+
+    <div id="register-modal" class="fixed inset-0 z-[100] hidden" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        <div class="fixed inset-0 bg-gray-900/75 backdrop-blur-sm transition-opacity" onclick="closeModal()"></div>
+        <div class="fixed inset-0 z-10 overflow-y-auto">
+            <div class="flex min-h-full items-center justify-center p-4 text-center sm:p-0">
+                <div class="relative transform overflow-hidden rounded-2xl bg-white text-left shadow-2xl transition-all sm:my-8 sm:w-full sm:max-w-lg border-t-4 border-victoria-gold">
+                    <div class="bg-victoria-red px-4 py-5 sm:px-6 flex justify-between items-center">
+                        <div>
+                            <h3 class="text-xl font-serif font-bold leading-6 text-white" id="modal-title">Đăng ký giữ chỗ</h3>
+                            <p class="mt-1 text-sm text-red-100">Điền thông tin để nhận ưu đãi 30%</p>
+                        </div>
+                        <button type="button" onclick="closeModal()" class="text-white/70 hover:text-white transition text-2xl focus:outline-none">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+                    <div class="px-4 py-6 sm:p-8">
+                        <form id="registration-form" class="space-y-5">
+                            <div>
+                                <label for="fullname" class="block text-sm font-medium leading-6 text-gray-900">Họ và tên <span class="text-red-500">*</span></label>
+                                <div class="mt-1 relative rounded-md shadow-sm">
+                                    <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3"><i class="fa-regular fa-user text-gray-400"></i></div>
+                                    <input type="text" name="fullname" id="fullname" required class="block w-full rounded-md border-0 py-2.5 pl-10 text-gray-900 ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-victoria-red sm:text-sm sm:leading-6" placeholder="Nguyễn Văn A">
+                                </div>
+                            </div>
+                            <div>
+                                <label for="phone" class="block text-sm font-medium leading-6 text-gray-900">Số điện thoại <span class="text-red-500">*</span></label>
+                                <div class="mt-1 relative rounded-md shadow-sm">
+                                    <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3"><i class="fa-solid fa-phone text-gray-400"></i></div>
+                                    <input type="tel" name="phone" id="phone" required pattern="[0-9]{10}" class="block w-full rounded-md border-0 py-2.5 pl-10 text-gray-900 ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-victoria-red sm:text-sm sm:leading-6" placeholder="0909xxxxxx">
+                                </div>
+                            </div>
+                            <div>
+                                <label for="email" class="block text-sm font-medium leading-6 text-gray-900">Email</label>
+                                <div class="mt-1 relative rounded-md shadow-sm">
+                                    <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3"><i class="fa-regular fa-envelope text-gray-400"></i></div>
+                                    <input type="email" name="email" id="email" class="block w-full rounded-md border-0 py-2.5 pl-10 text-gray-900 ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-victoria-red sm:text-sm sm:leading-6" placeholder="example@gmail.com">
+                                </div>
+                            </div>
+                            <div>
+                                <label for="schedule" class="block text-sm font-medium leading-6 text-gray-900">Chọn lịch khai giảng <span class="text-red-500">*</span></label>
+                                <div class="mt-1 relative rounded-md shadow-sm">
+                                    <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3"><i class="fa-regular fa-calendar-check text-gray-400"></i></div>
+                                    <select id="schedule" name="schedule" class="block w-full rounded-md border-0 py-2.5 pl-10 text-gray-900 ring-1 ring-inset ring-gray-300 focus:ring-2 focus:ring-inset focus:ring-victoria-red sm:text-sm sm:leading-6 bg-white">
+                                        <option value="T03-HCM">Tháng 03 - TP. HCM (15 & 16/03)</option>
+                                        <option value="T05-HN">Tháng 05 - Hà Nội (10 & 11/05)</option>
+                                        <option value="T07-HCM">Tháng 07 - TP. HCM (22 & 23/07)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="pt-2">
+                                <button type="submit" class="flex w-full justify-center rounded-md bg-victoria-red px-3 py-3 text-sm font-bold font-serif leading-6 text-white shadow-sm hover:bg-red-800 transition duration-300 uppercase tracking-wide cursor-pointer">Gửi Đăng Ký Ngay</button>
+                                <p class="mt-3 text-center text-xs text-gray-500"><i class="fa-solid fa-lock mr-1"></i> Thông tin của bạn được bảo mật tuyệt đối.</p>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="payment-modal" class="fixed inset-0 z-[100] hidden" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+    <div class="fixed inset-0 bg-gray-900/75 backdrop-blur-sm transition-opacity" onclick="closePaymentModal()"></div>
+    <div class="fixed inset-0 z-10 overflow-y-auto">
+        <div class="flex min-h-full items-center justify-center p-4 text-center sm:p-0">
+            <div class="relative transform overflow-hidden rounded-2xl bg-white text-left shadow-2xl transition-all sm:my-8 sm:w-full sm:max-w-md border-t-4 border-victoria-red">
+                <div class="bg-victoria-red px-4 py-5 sm:px-6 flex justify-between items-center">
+                    <h3 class="text-xl font-serif font-bold leading-6 text-white">Thanh toán khóa học</h3>
+                    <button type="button" onclick="closePaymentModal()" class="text-white/70 hover:text-white transition text-2xl focus:outline-none"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <div class="p-6">
+                    <div id="payment-selection" class="space-y-3">
+                        <p class="text-sm text-gray-600 mb-2">Vui lòng chọn hình thức thanh toán:</p>
+                        
+                        <button onclick="showBankQR()" class="w-full flex items-center justify-between p-3 border rounded-xl hover:border-victoria-red hover:bg-red-50 transition group bg-white shadow-sm">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center group-hover:bg-white"><i class="fa-solid fa-building-columns text-victoria-red text-lg"></i></div>
+                                <div class="text-left"><p class="font-bold text-gray-900 text-sm">QR Ngân hàng</p><p class="text-[10px] text-gray-500">Chuyển khoản 24/7</p></div>
+                            </div>
+                            <i class="fa-solid fa-chevron-right text-gray-300 text-xs"></i>
+                        </button>
+
+                        <button onclick="showCreditCard()" class="w-full flex items-center justify-between p-3 border rounded-xl hover:border-victoria-red hover:bg-red-50 transition group bg-white shadow-sm">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 bg-white rounded-lg flex items-center justify-center border p-1 text-blue-800 text-xl"><i class="fa-regular fa-credit-card"></i></div>
+                                <div class="text-left"><p class="font-bold text-gray-900 text-sm">Thẻ Quốc tế</p><p class="text-[10px] text-gray-500">Visa, Master, JCB</p></div>
+                            </div>
+                            <i class="fa-solid fa-chevron-right text-gray-300 text-xs"></i>
+                        </button>
+
+                        <button onclick="showGalaxyPay()" class="w-full flex items-center justify-between p-3 border rounded-xl hover:border-orange-500 hover:bg-orange-50 transition group bg-white shadow-sm">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 bg-white rounded-lg flex items-center justify-center border p-1">
+                                    <img src="https://galaxypay.vn/wp-content/uploads/2023/09/Group-1024x296.png" class="w-full h-auto object-contain">
+                                </div>
+                                <div class="text-left"><p class="font-bold text-gray-900 text-sm">Galaxy Pay</p><p class="text-[10px] text-gray-500">Ví điện tử & Cổng thanh toán</p></div>
+                            </div>
+                            <i class="fa-solid fa-chevron-right text-gray-300 text-xs"></i>
+                        </button>
+
+                        <button onclick="showVoucher()" class="w-full flex items-center justify-between p-3 border rounded-xl hover:border-victoria-red hover:bg-red-50 transition group bg-white shadow-sm">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 bg-white rounded-lg flex items-center justify-center border p-1 text-victoria-gold text-lg"><i class="fa-solid fa-ticket"></i></div>
+                                <div class="text-left"><p class="font-bold text-gray-900 text-sm">Voucher</p><p class="text-[10px] text-gray-500">Nhập mã ưu đãi</p></div>
+                            </div>
+                            <i class="fa-solid fa-chevron-right text-gray-300 text-xs"></i>
+                        </button>
+
+                        <button onclick="showMomo()" class="w-full flex items-center justify-between p-3 border rounded-xl hover:border-pink-500 hover:bg-pink-50 transition group bg-white shadow-sm">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 bg-white rounded-lg flex items-center justify-center border p-1">
+                                    <img src="https://upload.wikimedia.org/wikipedia/commons/a/a0/MoMo_Logo_App.svg" class="w-full h-full object-contain">
+                                </div>
+                                <div class="text-left"><p class="font-bold text-gray-900 text-sm">Ví MoMo</p><p class="text-[10px] text-gray-500">Quét mã thanh toán</p></div>
+                            </div>
+                            <i class="fa-solid fa-chevron-right text-gray-300 text-xs"></i>
+                        </button>
+
+                        <button onclick="showVNPay()" class="w-full flex items-center justify-between p-3 border rounded-xl hover:border-blue-500 hover:bg-blue-50 transition group bg-white shadow-sm">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 bg-white rounded-lg flex items-center justify-center border p-1">
+                                    <img src="https://stcd02206177151.cloud.edgevnpay.vn/assets/images/logo-icon/logo-primary.svg" class="w-full h-auto object-contain">
+                                </div>
+                                <div class="text-left"><p class="font-bold text-gray-900 text-sm">VNPay QR</p><p class="text-[10px] text-gray-500">Đa dạng ngân hàng</p></div>
+                            </div>
+                            <i class="fa-solid fa-chevron-right text-gray-300 text-xs"></i>
+                        </button>
+                    </div>
+
+                    <div id="bank-qr-details" class="hidden space-y-4 text-center animate-fade-in-up">
+                        <button onclick="backToSelection()" class="text-xs text-victoria-red font-bold flex items-center hover:underline mb-4"><i class="fa-solid fa-arrow-left mr-1"></i> QUAY LẠI</button>
+                        
+                        <div class="bg-gray-50 p-4 rounded-xl border border-dashed border-victoria-red">
+                            <p class="text-xs text-gray-500 uppercase font-bold tracking-wider mb-2">Thông tin tài khoản</p>
+                            <p class="font-bold text-victoria-red text-lg">NGÂN HÀNG HDBANK</p>
+                            <p class="text-xl font-mono font-bold text-gray-800 my-1">04570 4071 9999 99</p>
+                            <p class="text-sm font-bold text-gray-700">VIEN NH - TC VA CN CAO VICTORIA</p>
+                        </div>
+
+                        <div class="relative inline-block p-2 bg-white border-2 border-victoria-gold rounded-xl shadow-inner">
+                            <img src="assets/HDB-045704071999999-qr_only.png" alt="Mã QR Thanh Toán" class="w-64 h-64 mx-auto">
+                        </div>
+                        <p class="text-lg font-bold text-victoria-red mt-2">Số tiền: 5.590.000đ</p>
+                        <p class="text-xs text-gray-500 italic">Nội dung: <strong>Họ tên - SĐT</strong></p>
+                    </div>
+
+                    <div id="momo-details" class="hidden space-y-4 text-center animate-fade-in-up">
+                        <button onclick="backToSelection()" class="text-xs text-pink-600 font-bold flex items-center hover:underline mb-4"><i class="fa-solid fa-arrow-left mr-1"></i> CHỌN LẠI</button>
+                        
+                        <div class="bg-pink-50 p-4 rounded-xl border border-pink-200">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/a/a0/MoMo_Logo_App.svg" class="h-8 mx-auto mb-2">
+                            <p class="text-sm font-bold text-gray-700">Quét mã để thanh toán</p>
+                        </div>
+
+                        <div class="relative inline-block p-2 bg-white border-4 border-pink-500 rounded-xl shadow-inner">
+                            <img src="assets/HDB-045704071999999-qr_only.png" alt="Momo QR" class="w-64 h-64 mx-auto">
+                        </div>
+                        
+                        <div class="bg-gray-100 p-3 rounded-lg">
+                            <p class="text-xs text-gray-500 mb-1">Tổng thanh toán</p>
+                            <p class="text-2xl font-bold text-pink-600">5.590.000đ</p>
+                        </div>
+                    </div>
+
+                    <div id="vnpay-details" class="hidden space-y-4 text-center animate-fade-in-up">
+                        <button onclick="backToSelection()" class="text-xs text-blue-600 font-bold flex items-center hover:underline mb-4"><i class="fa-solid fa-arrow-left mr-1"></i> CHỌN LẠI</button>
+                        
+                        <div class="bg-blue-50 p-4 rounded-xl border border-blue-200">
+                            <img src="https://stcd02206177151.cloud.edgevnpay.vn/assets/images/logo-icon/logo-primary.svg" class="h-6 mx-auto mb-2">
+                            <p class="text-sm font-bold text-gray-700">Hỗ trợ 40+ Ngân hàng</p>
+                        </div>
+
+                        <div class="relative inline-block p-2 bg-white border-4 border-blue-500 rounded-xl shadow-inner">
+                            <img src="assets/HDB-045704071999999-qr_only.png" alt="VNPay QR" class="w-64 h-64 mx-auto">
+                        </div>
+                        
+                        <div class="bg-gray-100 p-3 rounded-lg">
+                            <p class="text-xs text-gray-500 mb-1">Tổng thanh toán</p>
+                            <p class="text-2xl font-bold text-blue-600">5.590.000đ</p>
+                        </div>
+                    </div>
+
+                    <div id="galaxypay-details" class="hidden space-y-4 text-center animate-fade-in-up">
+                        <button onclick="backToSelection()" class="text-xs text-orange-600 font-bold flex items-center hover:underline mb-4"><i class="fa-solid fa-arrow-left mr-1"></i> CHỌN LẠI</button>
+                        
+                        <div class="bg-orange-50 p-4 rounded-xl border border-orange-200">
+                            <img src="https://galaxypay.vn/wp-content/uploads/2023/09/Group-1024x296.png" class="h-6 mx-auto mb-2">
+                            <p class="text-sm font-bold text-gray-700">Mở ứng dụng hoặc quét mã để thanh toán</p>
+                        </div>
+
+                        <div class="relative inline-block p-2 bg-white border-4 border-orange-500 rounded-xl shadow-inner">
+                            <img src="assets/HDB-045704071999999-qr_only.png" alt="Galaxy Pay QR" class="w-64 h-64 mx-auto">
+                        </div>
+                        
+                        <div class="bg-gray-100 p-3 rounded-lg">
+                            <p class="text-xs text-gray-500 mb-1">Tổng thanh toán</p>
+                            <p class="text-2xl font-bold text-orange-600">5.590.000đ</p>
+                        </div>
+                    </div>
+
+                    <div id="credit-card-details" class="hidden space-y-4 animate-fade-in-up text-left">
+                        <button onclick="backToSelection()" class="text-xs text-victoria-red font-bold flex items-center hover:underline mb-2"><i class="fa-solid fa-arrow-left mr-1"></i> QUAY LẠI</button>
+                        
+                        <div id="card-visual" class="bg-gray-800 p-5 rounded-xl text-white shadow-2xl mb-4 relative overflow-hidden transition-all duration-500 transform hover:scale-105" style="background-image: linear-gradient(135deg, #1f2937 0%, #111827 100%);">
+                            <div class="absolute top-0 right-0 p-4 opacity-10 text-9xl transition-all duration-300" id="bg-icon"><i class="fa-solid fa-credit-card"></i></div>
+                            <div class="absolute bottom-0 left-0 w-full h-full bg-gradient-to-t from-black/40 to-transparent"></div>
+                            <div class="absolute top-0 left-0 w-full h-full border border-white/10 rounded-xl pointer-events-none"></div>
+                            <div class="mb-8 flex justify-between items-start relative z-10 h-10">
+                                <img src="https://raw.githubusercontent.com/muhammederdem/credit-card-form/master/src/assets/images/chip.png" class="h-10 w-auto rounded shadow-sm">
+                                <div id="card-type-logo" class="text-4xl transition-all duration-300 drop-shadow-lg"><i class="fa-brands fa-cc-visa opacity-0"></i></div>
+                            </div>
+                            <div id="display-card-number" class="font-mono text-xl md:text-2xl tracking-widest mb-6 text-shadow-md min-h-[32px] flex gap-2">#### #### #### ####</div>
+                            <div class="flex justify-between text-xs font-mono relative z-10">
+                                <div class="w-2/3"><span class="block opacity-70 text-[9px] uppercase tracking-wider mb-1">Card Holder</span><span id="display-card-name" class="block text-sm font-bold truncate uppercase tracking-wide">YOUR NAME</span></div>
+                                <div class="w-1/3 text-right"><span class="block opacity-70 text-[9px] uppercase tracking-wider mb-1">Expires</span><span id="display-card-expiry" class="block text-sm font-bold">MM/YY</span></div>
+                            </div>
+                            <div id="card-valid-status" class="absolute bottom-2 right-4 text-green-400 text-xl font-bold opacity-0 transition-opacity duration-300"><i class="fa-solid fa-circle-check"></i></div>
+                        </div>
+
+                        <form onsubmit="processCardPayment(event)" class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-bold text-gray-700 mb-1">Số thẻ <span id="card-error" class="text-red-500 font-normal italic ml-2 hidden">Số thẻ không hợp lệ</span></label>
+                                <div class="relative group">
+                                    <input type="text" id="input-card-number" class="w-full border rounded p-2 pl-10 focus:ring-1 focus:ring-victoria-red focus:outline-none font-mono text-gray-700 transition-colors" placeholder="4222 2222 2222 2222" maxlength="19" onkeyup="handleCardInput(this.value)" required>
+                                    <div class="absolute left-3 top-2.5 text-gray-400 group-focus-within:text-victoria-red transition"><i class="fa-regular fa-credit-card"></i></div>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-gray-700 mb-1">Tên chủ thẻ (Không dấu)</label>
+                                <input type="text" id="input-card-name" class="w-full border rounded p-2 focus:ring-1 focus:ring-victoria-red focus:outline-none uppercase font-mono" placeholder="NGUYEN VAN A" maxlength="25" oninput="updateCardText('name', this.value)" required>
+                            </div>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-bold text-gray-700 mb-1">Ngày hết hạn</label>
+                                    <input type="text" id="input-card-expiry" class="w-full border rounded p-2 focus:ring-1 focus:ring-victoria-red focus:outline-none font-mono text-center" placeholder="MM/YY" maxlength="5" oninput="formatExpiry(this)" required>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-gray-700 mb-1">CVV <i class="fa-regular fa-circle-question text-gray-400 ml-1 cursor-help" title="3 số mặt sau thẻ"></i></label>
+                                    <input type="password" class="w-full border rounded p-2 focus:ring-1 focus:ring-victoria-red focus:outline-none font-mono text-center tracking-widest" placeholder="•••" maxlength="3" required>
+                                </div>
+                            </div>
+                            <button id="btn-pay-card" type="submit" class="w-full bg-gray-400 cursor-not-allowed text-white font-bold py-3.5 rounded-lg mt-2 transition shadow-lg flex justify-center items-center gap-2" disabled><i class="fa-solid fa-lock text-xs"></i> NHẬP THÔNG TIN THẺ</button>
+                            <p class="text-[10px] text-center text-gray-400 mt-3 italic bg-gray-100 p-2 rounded"><i class="fa-solid fa-circle-info mr-1"></i> Lưu ý: Đây là hệ thống mô phỏng. <strong>Tuyệt đối KHÔNG nhập thông tin thẻ thật.</strong> <br>Vui lòng sử dụng số thẻ test: <span class="font-mono font-bold">4242 4242 4242 4242</span></p>
+                        </form>
+                    </div>
+
+                    <div id="voucher-details" class="hidden space-y-4 animate-fade-in-up text-left">
+                        <button onclick="backToSelection()" class="text-xs text-victoria-red font-bold flex items-center hover:underline mb-4"><i class="fa-solid fa-arrow-left mr-1"></i> QUAY LẠI</button>
+                        <div class="bg-yellow-50 border border-yellow-200 p-4 rounded-lg flex gap-3 items-start">
+                            <i class="fa-solid fa-gift text-victoria-gold text-xl mt-1"></i>
+                            <div><h4 class="font-bold text-gray-800 text-sm">Nhập mã ưu đãi</h4><p class="text-xs text-gray-500">Nhập mã voucher để được giảm giá khóa học.</p></div>
+                        </div>
+                        <div class="flex gap-2">
+                            <input type="text" id="voucher-input" class="flex-1 border border-gray-300 rounded p-2 uppercase focus:ring-1 focus:ring-victoria-gold focus:outline-none" placeholder="Nhập mã voucher...">
+                            <button onclick="checkVoucher()" class="bg-gray-800 text-white px-4 py-2 rounded font-bold text-sm hover:bg-gray-700">ÁP DỤNG</button>
+                        </div>
+                        <div class="border-t pt-4 mt-4">
+                            <p class="text-xs text-center text-gray-500 mb-3">Chưa có mã voucher?</p>
+                            <a href="#" class="block w-full border border-victoria-red text-victoria-red font-bold py-2 rounded text-center hover:bg-red-50 transition text-sm"><i class="fa-solid fa-ticket mr-1"></i> SĂN VOUCHER NGAY</a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+        // SCRIPT XỬ LÝ LỊCH KHAI GIẢNG
+        function toggleSchedule(event) {
+            event.stopPropagation();
+            const dropdown = document.getElementById('schedule-dropdown');
+            dropdown.classList.toggle('hidden');
+        }
+
+        // SCRIPT XỬ LÝ POPUP ĐĂNG KÝ
+        function openModal() {
+            const modal = document.getElementById('register-modal');
+            modal.classList.remove('hidden');
+            const panel = modal.querySelector('.transform');
+            panel.classList.add('scale-100', 'opacity-100');
+            panel.classList.remove('scale-95', 'opacity-0');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('register-modal');
+            modal.classList.add('hidden');
+        }
+
+        // SCRIPT XỬ LÝ POPUP THANH TOÁN
+        function openPaymentModal() {
+            const modal = document.getElementById('payment-modal');
+            modal.classList.remove('hidden');
+            backToSelection(); // Đảm bảo luôn hiện danh sách khi mở
+        }
+
+        function closePaymentModal() {
+            document.getElementById('payment-modal').classList.add('hidden');
+        }
+
+        // HÀM HIỂN THỊ TỪNG PHƯƠNG THỨC
+        function showBankQR() {
+            hideAllDetails();
+            document.getElementById('bank-qr-details').classList.remove('hidden');
+        }
+
+        function showCreditCard() {
+            hideAllDetails();
+            document.getElementById('credit-card-details').classList.remove('hidden');
+        }
+
+        function showVoucher() {
+            hideAllDetails();
+            document.getElementById('voucher-details').classList.remove('hidden');
+        }
+
+        function showMomo() {
+            hideAllDetails();
+            document.getElementById('momo-details').classList.remove('hidden');
+        }
+
+        function showVNPay() {
+            hideAllDetails();
+            document.getElementById('vnpay-details').classList.remove('hidden');
+        }
+        
+        // ĐÃ THÊM HÀM CHO GALAXY PAY
+        function showGalaxyPay() {
+            hideAllDetails();
+            document.getElementById('galaxypay-details').classList.remove('hidden');
+        }
+
+        function hideAllDetails() {
+            // Ẩn menu chọn
+            document.getElementById('payment-selection').classList.add('hidden');
+            
+            // Ẩn tất cả các chi tiết con
+            document.getElementById('bank-qr-details').classList.add('hidden');
+            document.getElementById('credit-card-details').classList.add('hidden');
+            document.getElementById('voucher-details').classList.add('hidden');
+            document.getElementById('momo-details').classList.add('hidden'); 
+            document.getElementById('vnpay-details').classList.add('hidden'); 
+            document.getElementById('galaxypay-details').classList.add('hidden'); // Cập nhật
+        }
+
+        function backToSelection() {
+            document.getElementById('payment-selection').classList.remove('hidden');
+            
+            // Ẩn hết chi tiết để sạch sẽ
+            document.getElementById('bank-qr-details').classList.add('hidden');
+            document.getElementById('credit-card-details').classList.add('hidden');
+            document.getElementById('voucher-details').classList.add('hidden');
+            document.getElementById('momo-details').classList.add('hidden'); 
+            document.getElementById('vnpay-details').classList.add('hidden'); 
+            document.getElementById('galaxypay-details').classList.add('hidden'); // Cập nhật
+        }
+
+        function processCardPayment(event) {
+            event.preventDefault();
+            // Demo processing
+            const btn = event.target.querySelector('button');
+            const originalText = btn.innerText;
+            btn.innerText = "Đang xử lý...";
+            btn.disabled = true;
+            btn.classList.add('opacity-70');
+            
+            setTimeout(() => {
+                alert("Thanh toán thành công! Cảm ơn bạn đã đăng ký khóa học.");
+                closePaymentModal();
+                btn.innerText = originalText;
+                btn.disabled = false;
+                btn.classList.remove('opacity-70');
+                event.target.reset();
+            }, 2000);
+        }
+
+        function checkVoucher() {
+            const code = document.getElementById('voucher-input').value.trim().toUpperCase();
+            if(code === "VICTORIA30") {
+                alert("Mã hợp lệ! Bạn được giảm thêm 30%.");
+            } else if (code === "") {
+                alert("Vui lòng nhập mã voucher.");
+            } else {
+                alert("Mã voucher không tồn tại hoặc đã hết hạn.");
+            }
+        }
+
+        function submitRegistration(event) {
+            event.preventDefault();
+            const name = document.getElementById('fullname').value;
+            const phone = document.getElementById('phone').value;
+            const schedule = document.getElementById('schedule').options[document.getElementById('schedule').selectedIndex].text;
+            alert(`Cảm ơn ${name}!\nChúng tôi đã nhận thông tin đăng ký khóa: ${schedule}.\nTư vấn viên sẽ gọi lại số ${phone} trong ít phút nữa.`);
+            closeModal();
+            document.getElementById('registration-form').reset();
+        }
+
+        // Đóng dropdown và modal khi click ra ngoài
+        document.addEventListener('click', function(event) {
+            const dropdown = document.getElementById('schedule-dropdown');
+            const schedBtn = document.querySelector('button[onclick="toggleSchedule(event)"]');
+            if (dropdown && !dropdown.contains(event.target) && !schedBtn.contains(event.target)) {
+                dropdown.classList.add('hidden');
+            }
+        });
+
+        document.addEventListener('keydown', function(event) {
+            if (event.key === "Escape") {
+                closeModal();
+                closePaymentModal();
+            }
+        });
+    </script>
+
+<script>
+const scriptURL = "https://script.google.com/macros/s/AKfycbxyLyQBt7HjH_sAWqqwZkAy4eN4Bts55q2oJ3eGDmxRqW8O88VjLuZH2XDi05T5FAsI/exec";
+
+document.addEventListener("DOMContentLoaded", function () {
+
+  const form = document.getElementById("registration-form");
+
+  if (!form) {
+    console.error("Không tìm thấy form!");
+    return;
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const formData = {
+      fullname: document.getElementById("fullname")?.value || "",
+      phone: document.getElementById("phone")?.value || "",
+      email: document.getElementById("email")?.value || "",
+      course: "Train The Trainer"
+    };
+
+    fetch(scriptURL, {
+  method: "POST",
+  body: JSON.stringify(formData),
+  headers: {
+    "Content-Type": "text/plain;charset=utf-8"
+  }
+})
+.then(res => res.text())
+.then(data => {
+  alert("Đăng ký thành công!");
+  form.reset();
+})
+.catch(error => {
+  console.error("Error:", error);
+  alert("Có lỗi xảy ra. Vui lòng thử lại.");
+});
+
+
+  });
+
+});
+</script>
+
+<div id="chatbot-container" class="fixed bottom-24 right-4 md:bottom-24 md:right-8 w-80 md:w-96 bg-white rounded-2xl shadow-2xl z-[100] border border-gray-200 hidden flex-col transition-all duration-300 transform scale-95 opacity-0 font-sans">
+    
+    <div class="bg-victoria-red text-white p-4 rounded-t-2xl flex justify-between items-center shadow-md">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center p-1">
+                <img src="assets/logo Victoria ngang.png" class="object-contain h-full w-full rounded-full bg-white">
+            </div>
+            <div>
+                <h3 class="font-bold text-sm">AI ViBOT</h3>
+                <span class="flex items-center gap-1 text-[10px] text-green-300"><span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span> Đang hoạt động</span>
+            </div>
+        </div>
+        <button onclick="toggleChat()" class="text-white/80 hover:text-white transition"><i class="fa-solid fa-minus"></i></button>
+    </div>
+
+    <div id="chat-body" class="flex-1 h-[300px] overflow-y-auto p-4 bg-gray-50 chat-scroll flex flex-col gap-3">
+        <div class="flex items-start gap-2 max-w-[85%]">
+            <div class="w-8 h-8 rounded-full bg-victoria-gold flex items-center justify-center text-white text-xs flex-shrink-0"><i class="fa-solid fa-robot"></i></div>
+            <div class="bg-white p-3 rounded-2xl rounded-tl-none shadow-sm text-sm text-gray-700 border border-gray-100">
+                Chào bạn mình là AI ViBOT, bạn cần tư vấn thông tin gì hãy nhắn với mình nhé!
+            </div>
+        </div>
+    </div>
+
+    <div class="p-3 border-t bg-white rounded-b-2xl">
+        <div class="relative flex items-center">
+            <input type="text" id="chat-input" placeholder="Nhập câu hỏi..." class="w-full bg-gray-100 rounded-full py-2.5 pl-4 pr-12 text-sm focus:outline-none focus:ring-2 focus:ring-victoria-gold/50 transition">
+            <button onclick="sendMessage()" class="absolute right-2 w-8 h-8 bg-victoria-red text-white rounded-full flex items-center justify-center hover:bg-red-800 transition shadow-sm">
+                <i class="fa-solid fa-paper-plane text-xs"></i>
+            </button>
+        </div>
+        <div class="text-[10px] text-center text-gray-400 mt-2">AI tư vấn tự động (Powered by Gemini)</div>
+    </div>
+</div>
+
+<script src="chatbot.js"></script>
+
+</body>
+</html>
